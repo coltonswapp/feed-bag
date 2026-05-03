@@ -1,4 +1,3 @@
-//
 //  AppDelegate.swift
 //  feed-bag
 //
@@ -13,7 +12,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        Task { @MainActor in
+            await LiveActivityManager.shared.refreshIdleIfNeeded()
+        }
         return true
     }
 
@@ -29,6 +30,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Called when the user discards a scene session.
         // If any sessions were discarded while the application was not running, this will be called shortly after application:didFinishLaunchingWithOptions.
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
+    }
+
+    /// Fallback when the system delivers the Live Activity URL via the app delegate instead of `SceneDelegate`.
+    func application(
+        _ app: UIApplication,
+        open url: URL,
+        options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+    ) -> Bool {
+        guard FeedBagDeepLink.matchesOpenActiveFeeding(url) else { return false }
+        DispatchQueue.main.async {
+            for scene in UIApplication.shared.connectedScenes {
+                (scene.delegate as? SceneDelegate)?.routeOpenActiveFeedingDeepLink()
+            }
+        }
+        return true
     }
 
 

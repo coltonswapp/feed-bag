@@ -6,8 +6,78 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F6FEED032F830001008D1F4C /* FeedBagShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED022F830001008D1F4C /* FeedBagShared.swift */; };
+		F6FEED042F830001008D1F4C /* FeedBagShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED022F830001008D1F4C /* FeedBagShared.swift */; };
+		F6FEED0A2F830002008D1F4C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0B2F830002008D1F4C /* WidgetKit.framework */; };
+		F6FEED0C2F830002008D1F4C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0D2F830002008D1F4C /* SwiftUI.framework */; };
+		F6FEED0E2F830002008D1F4C /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0F2F830002008D1F4C /* ActivityKit.framework */; };
+		F6FEED102F830003008D1F4C /* FeedBagWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F6FEED092F830002008D1F4C /* FeedBagWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F6FEED142F830005008D1F4C /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0F2F830002008D1F4C /* ActivityKit.framework */; };
+		F6FEED232F830011008D1F4C /* BabyLogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED202F830010008D1F4C /* BabyLogModels.swift */; };
+		F6FEED242F830011008D1F4C /* BabyLogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED202F830010008D1F4C /* BabyLogModels.swift */; };
+		F6FEED252F830011008D1F4C /* FeedBagGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED212F830010008D1F4C /* FeedBagGroup.swift */; };
+		F6FEED262F830011008D1F4C /* FeedBagGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED212F830010008D1F4C /* FeedBagGroup.swift */; };
+		F6FEED272F830011008D1F4C /* FeedBagActivityPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED222F830010008D1F4C /* FeedBagActivityPersistence.swift */; };
+		F6FEED282F830011008D1F4C /* FeedBagActivityPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED222F830010008D1F4C /* FeedBagActivityPersistence.swift */; };
+		F6FEED2A2F830012008D1F4C /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED292F830012008D1F4C /* AppIntents.framework */; };
+		F6FEED422F830016008D1F4C /* FeedingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED402F830016008D1F4C /* FeedingIntents.swift */; };
+		F6FEED432F830016008D1F4C /* FeedingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED402F830016008D1F4C /* FeedingIntents.swift */; };
+		F6FEED442F830016008D1F4C /* FeedBagLiveActivityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED412F830016008D1F4C /* FeedBagLiveActivityHelper.swift */; };
+		F6FEED452F830016008D1F4C /* FeedBagLiveActivityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED412F830016008D1F4C /* FeedBagLiveActivityHelper.swift */; };
+		F6FEED462F830016008D1F4C /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED292F830012008D1F4C /* AppIntents.framework */; };
+		F6FEED502F83001A008D1F4C /* AppAccentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED4F2F83001A008D1F4C /* AppAccentColor.swift */; };
+		F6FEED512F83001A008D1F4C /* AppAccentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED4F2F83001A008D1F4C /* AppAccentColor.swift */; };
+		F6FEED542F83001C008D1F4C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0D2F830002008D1F4C /* SwiftUI.framework */; };
+		F6FEED552F83001C008D1F4C /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED562F83001C008D1F4C /* Charts.framework */; };
+		F6FEED682F830024008D1F4C /* FeedBagWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */; };
+		F6FEED6A2F830024008D1F4C /* FeedBagWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */; };
+		F6FEED6B2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */; };
+		F6FEED6D2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */; };
+		F6FEED6E2F830026008D1F4C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0B2F830002008D1F4C /* WidgetKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F6FEED1C2F83000C008D1F4C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F69E8F962F820AC3008D1F4C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6FEED162F830007008D1F4C;
+			remoteInfo = FeedBagWidgetsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F6FEED112F830003008D1F4C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F6FEED102F830003008D1F4C /* FeedBagWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		F69E8F9E2F820AC3008D1F4C /* feed-bag.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "feed-bag.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F6FEED022F830001008D1F4C /* FeedBagShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagShared.swift; sourceTree = "<group>"; };
+		F6FEED092F830002008D1F4C /* FeedBagWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FeedBagWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F6FEED0B2F830002008D1F4C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		F6FEED0D2F830002008D1F4C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		F6FEED0F2F830002008D1F4C /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		F6FEED202F830010008D1F4C /* BabyLogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyLogModels.swift; sourceTree = "<group>"; };
+		F6FEED212F830010008D1F4C /* FeedBagGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagGroup.swift; sourceTree = "<group>"; };
+		F6FEED222F830010008D1F4C /* FeedBagActivityPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagActivityPersistence.swift; sourceTree = "<group>"; };
+		F6FEED292F830012008D1F4C /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		F6FEED402F830016008D1F4C /* FeedingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedingIntents.swift; sourceTree = "<group>"; };
+		F6FEED412F830016008D1F4C /* FeedBagLiveActivityHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagLiveActivityHelper.swift; sourceTree = "<group>"; };
+		F6FEED4F2F83001A008D1F4C /* AppAccentColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAccentColor.swift; sourceTree = "<group>"; };
+		F6FEED562F83001C008D1F4C /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
+		F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetData.swift; sourceTree = "<group>"; };
+		F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetReload.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -17,6 +87,13 @@
 				Info.plist,
 			);
 			target = F69E8F9D2F820AC3008D1F4C /* feed-bag */;
+		};
+		F6FEED472F830017008D1F4C /* Exceptions for "FeedBagWidgets" folder in "FeedBagWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"FeedBagWidgetsExtension-Info.plist",
+			);
+			target = F6FEED162F830007008D1F4C /* FeedBagWidgetsExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -29,6 +106,14 @@
 			path = "feed-bag";
 			sourceTree = "<group>";
 		};
+		F6FEED052F830002008D1F4C /* FeedBagWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F6FEED472F830017008D1F4C /* Exceptions for "FeedBagWidgets" folder in "FeedBagWidgetsExtension" target */,
+			);
+			path = FeedBagWidgets;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -36,6 +121,22 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F6FEED142F830005008D1F4C /* ActivityKit.framework in Frameworks */,
+				F6FEED462F830016008D1F4C /* AppIntents.framework in Frameworks */,
+				F6FEED542F83001C008D1F4C /* SwiftUI.framework in Frameworks */,
+				F6FEED552F83001C008D1F4C /* Charts.framework in Frameworks */,
+				F6FEED6E2F830026008D1F4C /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6FEED072F830002008D1F4C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6FEED0A2F830002008D1F4C /* WidgetKit.framework in Frameworks */,
+				F6FEED0C2F830002008D1F4C /* SwiftUI.framework in Frameworks */,
+				F6FEED0E2F830002008D1F4C /* ActivityKit.framework in Frameworks */,
+				F6FEED2A2F830012008D1F4C /* AppIntents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,8 +146,11 @@
 		F69E8F952F820AC3008D1F4C = {
 			isa = PBXGroup;
 			children = (
+				F6FEED082F830001008D1F4C /* Shared */,
+				F6FEED052F830002008D1F4C /* FeedBagWidgets */,
 				F69E8FA02F820AC4008D1F4C /* feed-bag */,
 				F69E8F9F2F820AC3008D1F4C /* Products */,
+				F6FEED122F830004008D1F4C /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -54,8 +158,37 @@
 			isa = PBXGroup;
 			children = (
 				F69E8F9E2F820AC3008D1F4C /* feed-bag.app */,
+				F6FEED092F830002008D1F4C /* FeedBagWidgetsExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		F6FEED082F830001008D1F4C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F6FEED4F2F83001A008D1F4C /* AppAccentColor.swift */,
+				F6FEED202F830010008D1F4C /* BabyLogModels.swift */,
+				F6FEED222F830010008D1F4C /* FeedBagActivityPersistence.swift */,
+				F6FEED412F830016008D1F4C /* FeedBagLiveActivityHelper.swift */,
+				F6FEED212F830010008D1F4C /* FeedBagGroup.swift */,
+				F6FEED022F830001008D1F4C /* FeedBagShared.swift */,
+				F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */,
+				F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */,
+				F6FEED402F830016008D1F4C /* FeedingIntents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F6FEED122F830004008D1F4C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F6FEED292F830012008D1F4C /* AppIntents.framework */,
+				F6FEED0F2F830002008D1F4C /* ActivityKit.framework */,
+				F6FEED562F83001C008D1F4C /* Charts.framework */,
+				F6FEED0B2F830002008D1F4C /* WidgetKit.framework */,
+				F6FEED0D2F830002008D1F4C /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -68,10 +201,12 @@
 				F69E8F9A2F820AC3008D1F4C /* Sources */,
 				F69E8F9B2F820AC3008D1F4C /* Frameworks */,
 				F69E8F9C2F820AC3008D1F4C /* Resources */,
+				F6FEED112F830003008D1F4C /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F6FEED1A2F83000A008D1F4C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F69E8FA02F820AC4008D1F4C /* feed-bag */,
@@ -82,6 +217,28 @@
 			productName = "feed-bag";
 			productReference = F69E8F9E2F820AC3008D1F4C /* feed-bag.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F6FEED162F830007008D1F4C /* FeedBagWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6FEED172F830007008D1F4C /* Build configuration list for PBXNativeTarget "FeedBagWidgetsExtension" */;
+			buildPhases = (
+				F6FEED062F830002008D1F4C /* Sources */,
+				F6FEED072F830002008D1F4C /* Frameworks */,
+				F6FEED1B2F83000B008D1F4C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F6FEED052F830002008D1F4C /* FeedBagWidgets */,
+			);
+			name = FeedBagWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = FeedBagWidgetsExtension;
+			productReference = F6FEED092F830002008D1F4C /* FeedBagWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -94,6 +251,9 @@
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					F69E8F9D2F820AC3008D1F4C = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					F6FEED162F830007008D1F4C = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
 				};
@@ -113,12 +273,20 @@
 			projectRoot = "";
 			targets = (
 				F69E8F9D2F820AC3008D1F4C /* feed-bag */,
+				F6FEED162F830007008D1F4C /* FeedBagWidgetsExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		F69E8F9C2F820AC3008D1F4C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6FEED1B2F83000B008D1F4C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -132,10 +300,43 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F6FEED502F83001A008D1F4C /* AppAccentColor.swift in Sources */,
+				F6FEED232F830011008D1F4C /* BabyLogModels.swift in Sources */,
+				F6FEED272F830011008D1F4C /* FeedBagActivityPersistence.swift in Sources */,
+				F6FEED442F830016008D1F4C /* FeedBagLiveActivityHelper.swift in Sources */,
+				F6FEED252F830011008D1F4C /* FeedBagGroup.swift in Sources */,
+				F6FEED032F830001008D1F4C /* FeedBagShared.swift in Sources */,
+				F6FEED682F830024008D1F4C /* FeedBagWidgetData.swift in Sources */,
+				F6FEED6B2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */,
+				F6FEED422F830016008D1F4C /* FeedingIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6FEED062F830002008D1F4C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6FEED512F83001A008D1F4C /* AppAccentColor.swift in Sources */,
+				F6FEED242F830011008D1F4C /* BabyLogModels.swift in Sources */,
+				F6FEED282F830011008D1F4C /* FeedBagActivityPersistence.swift in Sources */,
+				F6FEED452F830016008D1F4C /* FeedBagLiveActivityHelper.swift in Sources */,
+				F6FEED262F830011008D1F4C /* FeedBagGroup.swift in Sources */,
+				F6FEED042F830001008D1F4C /* FeedBagShared.swift in Sources */,
+				F6FEED6A2F830024008D1F4C /* FeedBagWidgetData.swift in Sources */,
+				F6FEED6D2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */,
+				F6FEED432F830016008D1F4C /* FeedingIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F6FEED1A2F83000A008D1F4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F6FEED162F830007008D1F4C /* FeedBagWidgetsExtension */;
+			targetProxy = F6FEED1C2F83000C008D1F4C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		F69E8FB22F820ACD008D1F4C /* Debug */ = {
@@ -143,14 +344,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "feed-bag/feed-bag.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = X89M6X46Y8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "feed-bag/Info.plist";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -175,14 +378,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "feed-bag/feed-bag.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = X89M6X46Y8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "feed-bag/Info.plist";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -323,6 +528,66 @@
 			};
 			name = Release;
 		};
+		F6FEED1D2F83000D008D1F4C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FeedBagWidgets/FeedBagWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X89M6X46Y8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "FeedBagWidgets/FeedBagWidgetsExtension-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = FeedBag;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Swappfunc.feed-bag.FeedBagWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F6FEED1E2F83000D008D1F4C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FeedBagWidgets/FeedBagWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X89M6X46Y8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "FeedBagWidgets/FeedBagWidgetsExtension-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = FeedBag;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Swappfunc.feed-bag.FeedBagWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -340,6 +605,15 @@
 			buildConfigurations = (
 				F69E8FB22F820ACD008D1F4C /* Debug */,
 				F69E8FB32F820ACD008D1F4C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F6FEED172F830007008D1F4C /* Build configuration list for PBXNativeTarget "FeedBagWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6FEED1D2F83000D008D1F4C /* Debug */,
+				F6FEED1E2F83000D008D1F4C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

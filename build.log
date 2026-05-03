@@ -1,0 +1,919 @@
+Command line invocation:
+    /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/xcodebuild -scheme feed-bag -destination generic/platform=iOS -derivedDataPath /Users/cswapp/feed-bag/.derivedDataCursor3 build
+
+2026-04-06 20:54:08.298 xcodebuild[83048:93670867] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'feed-bag' in project 'feed-bag'
+        ➜ Explicit dependency on target 'FeedBagWidgetsExtension' in project 'feed-bag'
+    Target 'FeedBagWidgetsExtension' in project 'feed-bag' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/cswapp/feed-bag/feed-bag/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 23d90dcb13f724961de08c361fc0f577
+Build description path: /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/XCBuildData/23d90dcb13f724961de08c361fc0f577.xcbuilddata
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products
+
+ClangStatCache /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -o /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache
+
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos
+
+CreateBuildDirectory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    builtin-create-build-directory /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag-b80a551d7d030173618e891788537721-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/cswapp/feed-bag/feed-bag.xcodeproj
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag-b80a551d7d030173618e891788537721-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-project-headers.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-project-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-own-target-headers.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-non-framework-target-headers.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.DependencyStaticMetadataFileList (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.DependencyMetadataFileList (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-target-headers.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/Entitlements.plist (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_const_extract_protocols.json (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-project-headers.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-project-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-own-target-headers.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-generated-files.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-generated-files.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-target-headers.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-non-framework-target-headers.hmap (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-DebugDylibPath-normal-arm64.txt (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-DebugDylibInstallName-normal-arm64.txt (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag_const_extract_protocols.json (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.LinkFileList (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.LinkFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag-OutputFileMap.json (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.SwiftConstValuesFileList (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.SwiftFileList (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.SwiftFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/Entitlements.plist (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftFileList (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftConstValuesFileList (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.LinkFileList (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.LinkFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-OutputFileMap.json (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.DependencyStaticMetadataFileList (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.DependencyMetadataFileList (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-generated-files.hmap (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-generated-files.hmap
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugEntryPoint-normal-arm64.txt (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugEntryPoint-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugDylibPath-normal-arm64.txt (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugDylibInstallName-normal-arm64.txt (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    write-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app/PlugIns (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app/PlugIns
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex
+
+ProcessProductPackaging /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsExtension.entitlements /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "X89M6X46Y8.com.Swappfunc.feed-bag.FeedBagWidgets";
+    "com.apple.developer.team-identifier" = X89M6X46Y8;
+    "com.apple.security.application-groups" =     (
+        "group.com.Swappfunc.feed-bag"
+    );
+    "get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsExtension.entitlements -entitlements -format xml -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent
+
+ProcessProductPackaging /Users/cswapp/Library/Developer/Xcode/UserData/Provisioning\ Profiles/d41fb31a-0428-4809-a43b-99658e807722.mobileprovision /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/embedded.mobileprovision (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-productPackagingUtility /Users/cswapp/Library/Developer/Xcode/UserData/Provisioning\ Profiles/d41fb31a-0428-4809-a43b-99658e807722.mobileprovision -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/embedded.mobileprovision
+
+ProcessProductPackagingDER /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent.der (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /usr/bin/derq query -f xml -i /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension.appex.xcent.der --raw
+
+Ld /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/__preview.dylib normal (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0 -dynamiclib -isysroot /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -O0 -L/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -install_name @rpath/FeedBagWidgetsExtension.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/__preview.dylib
+
+GenerateAssetSymbols /Users/cswapp/feed-bag/FeedBagWidgets/Assets.xcassets (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool /Users/cswapp/feed-bag/FeedBagWidgets/Assets.xcassets --compile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex --output-format human-readable-text --notices --warnings --export-dependency-info /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_dependencies --output-partial-info-plist /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphoneos --bundle-identifier com.Swappfunc.feed-bag.FeedBagWidgets --generate-swift-asset-symbols /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/thinned (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/thinned
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/unthinned (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/unthinned
+
+CompileAssetCatalogVariant thinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex /Users/cswapp/feed-bag/FeedBagWidgets/Assets.xcassets (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool /Users/cswapp/feed-bag/FeedBagWidgets/Assets.xcassets --compile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist_thinned --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphoneos
+objc[83128]: Class _NoAnimationDelegate is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23A8464/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore (0x145630130) and /Library/Developer/CoreSimulator/Volumes/iOS_23A8464/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore (0x142799198). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/* com.apple.actool.compilation-results */
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist_thinned
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver FeedBagWidgetsExtension normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-SwiftDriver -- /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name FeedBagWidgetsExtension -Onone -enforce-exclusivity\=checked @/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/cswapp/feed-bag/.derivedDataCursor3/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache -output-file-map /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -sdk-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_const_extract_protocols.json -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-generated-files.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-own-target-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-target-headers.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-project-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/include -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources-normal/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-Swift.h -working-directory /Users/cswapp/feed-bag -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /Users/cswapp/feed-bag/FeedBagWidgets/Assets.xcassets (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-linkAssetCatalog --thinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/thinned --thinned-dependencies /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist_unthinned --output /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex --plist-output /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/Assets.car (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+ProcessInfoPlistFile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/Info.plist /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsExtension-Info.plist (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-infoPlistUtility /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsExtension-Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ActivityKit-3BO1F16NVKTESRURWHQHMZA3K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_AvailabilityInternal-PCNHWUH6OEIWJLGGN162LHPE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftShims-DR40I8RXW3S46X2G687WK8A96.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_SwiftConcurrencyShims-D3BX3DHWLI6I7FO9VDJSM0GT2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stddef-CQ5P7YH140OAAAYAOXRXY1ZWJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ptrcheck-GGXUIILQ5H8CI316ZOEZNV8Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdarg-B3YVQD8JT01MFOH8YE90AW4BJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ptrauth-6WOJJJZJ83EI3TUUXDP6ZUFSJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/DeveloperToolsSupport-794O37SQQNEK07J97YWCE2TWU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_float-BV9PEIT5M9V1J5R7V0GPMMJ4S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdbool-8TINV9I3HW9HEGB82ZCN2EUNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation1-73AIXJAYCJW2AA748AVBTTL3I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ExtensionFoundation-1F1LZ3SQZRGVJK4SSHMOUP922.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation2-9Z20GRBQ7UFE03INHJLHZ7SDH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_limits-93GI1DCZQ5Y9YGZRVECVF23H9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_tgmath-OOEJYZG9P0ZNJ0FH1LHOBAD6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/sys_types-7V3TZD6LEPK52KS67TA6YYTPK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdint-5LKUOQ5UQA4JAPIFI0ET3LCDX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_intrinsics-6G88XLHUEDQHSIOWUVRY7R7LX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdatomic-6FQ8DIU0LU48OD23FVGWP45CI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation3-F22OTSVEZ79GBTBPS0H1OOYXH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_inttypes-5G39F0YSCSK7ANYSC3JKIOZR5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Darwin-4KP7KSK61X4O1OVENW6EHEOFH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/simd-UMDMWSK61EQNQ4EPA740M4ME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/MachO-9S9KAHQB3UJ0S4XTSIRJJ9VIK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ObjectiveC-N10AQBGZQDY0EBQF2BLRQUDQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os_object-69JYBZHW0BYDO200IGTJ78BZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Spatial-8GRVT9CA29TIUYPC1XD6K2RFW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os_workgroup-CWNF74B8I7FYYKZG1BF0MXG62.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Dispatch-7R0X3QD8TQYRQYWZKKHKSQZKY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/dnssd-580446UEKGU4G2XOQSLVTS1IK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/XPC-60SUKG90BJMLVZ6XZX63IR9Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreFoundation-2UZ5I72QO53YPMQEKQDOD1X6Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os-ER4L4FHIF0SLOLQPUGQMW5QFI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CFNetwork-6MSHSU9HVHDTO65W1WKYL2LFB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Security-5D6S091VD5K96POFDEH42RBVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreGraphics-1LBT2L3I7Y1XGCAV1J5ZTD8M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Foundation-6YJV6KAU8943K5FJHB4KXZC6D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ImageIO-BH2AH1JGM2TV89WWQU66MZS4Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreText-372CUJWZ1E6K0BEGC8WG7B76V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_LocationEssentials-8BQGSNSXPLBADUPM7B11IH4TZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreTransferable-4H8US07MU7JV981M1PRC4W0ZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/WidgetKit-1Q4VEDNJZHHY6E49LHGBLHB71.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UIUtilities-5G5GOWP3B981UWMR4X0C4T0YE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Network-6WN5ISFCULF6BQZAMR2QBQCJ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UniformTypeIdentifiers-8FNEMUOROVQODQM4Z7HUWWPB6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/FileProvider-ECR73TCK4D796M2LNDO6AU5BW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/OSLog-AE2X384TU7FUPU2HMDNLF8UEL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/IOSurface-DUNNCYLCEZEL7E19T3UEQ17W4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreData-7GQ35OT65DXNYCGZVZ4QTJHIZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Symbols-58YSY0GQLAYP7GQQGE3TXL9NA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/AppIntents-8ONUCHXZOMMGU6SAG5VGVH2EI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UserNotifications-7TSPUZ85RLONDHSVLCE6SOQTM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Accessibility-AL3B2CG6ZWMA5QSL0E381ZIX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/RelevanceKit-17UMT1OMVX7KM2F66GYYJH2W3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/DataDetection-BHO98IJZFCAR5KT2O663V5RW9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreLocation-ABDZAFED2NAR85X6HGMEEC8FI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreSpotlight-AMBU7F2PKHZ51GYGUPL68RSYS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/OpenGLES-1UI64I679JGO3BC0JPVC5NFHA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Metal-5HGQS1QKY8JL1Y7I66HAX2W1L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Intents-3L2S9HM4BKZI3AB10LLG0MP8V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreVideo-2XJH087UTT8QSQL8EC4WWME66.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreImage-7743MGAU3JMW1X1W5RVEP0W0Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/QuartzCore-1SG7I974V1WFSY1J79SX7TWOG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftUICore-BITLAA4568K69027FAIGKN3DV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UIKit-DP83Y33K2E2JFQXZW5G1FOXOC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftUI-EO2R2EKKATRNHUK2K7O917URO.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FeedBagWidgetsExtension (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+EmitSwiftModule normal arm64 (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagShared.swift /Users/cswapp/feed-bag/Shared/FeedBagShared.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagShared.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedingIntents.swift /Users/cswapp/feed-bag/Shared/FeedingIntents.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedingIntents.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagWidgetsBundle.swift /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsBundle.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagWidgetsBundle.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagLiveActivity.swift /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagLiveActivity.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/FeedBagWidgets/FeedBagLiveActivity.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagGroup.swift /Users/cswapp/feed-bag/Shared/FeedBagGroup.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagGroup.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagLiveActivityHelper.swift /Users/cswapp/feed-bag/Shared/FeedBagLiveActivityHelper.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagLiveActivityHelper.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagActivityPersistence.swift /Users/cswapp/feed-bag/Shared/FeedBagActivityPersistence.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagActivityPersistence.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ BabyLogModels.swift /Users/cswapp/feed-bag/Shared/BabyLogModels.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/BabyLogModels.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FeedBagWidgetsExtension (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriver\ Compilation\ Requirements FeedBagWidgetsExtension normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name FeedBagWidgetsExtension -Onone -enforce-exclusivity\=checked @/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/cswapp/feed-bag/.derivedDataCursor3/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache -output-file-map /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -sdk-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_const_extract_protocols.json -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-generated-files.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-own-target-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-target-headers.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-project-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/include -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources-normal/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-Swift.h -working-directory /Users/cswapp/feed-bag -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/FeedBagWidgetsExtension-Swift.h /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-Swift.h (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-swiftHeaderTool -arch arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-Swift.h -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/FeedBagWidgetsExtension-Swift.h
+
+Copy /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.swiftdoc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftdoc (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftdoc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.swiftmodule /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.abi.json /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.abi.json (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.abi.json /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftsourceinfo (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftsourceinfo /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+ProcessProductPackaging /Users/cswapp/Library/Developer/Xcode/UserData/Provisioning\ Profiles/a4aea6e3-0152-4b81-98d7-f21278356e3b.mobileprovision /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app/embedded.mobileprovision (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-productPackagingUtility /Users/cswapp/Library/Developer/Xcode/UserData/Provisioning\ Profiles/a4aea6e3-0152-4b81-98d7-f21278356e3b.mobileprovision -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app/embedded.mobileprovision
+
+ProcessProductPackaging /Users/cswapp/feed-bag/feed-bag/feed-bag.entitlements /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "X89M6X46Y8.com.Swappfunc.feed-bag";
+    "com.apple.developer.team-identifier" = X89M6X46Y8;
+    "com.apple.security.application-groups" =     (
+        "group.com.Swappfunc.feed-bag"
+    );
+    "get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility /Users/cswapp/feed-bag/feed-bag/feed-bag.entitlements -entitlements -format xml -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent
+
+ProcessProductPackagingDER /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent.der (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /usr/bin/derq query -f xml -i /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag.app.xcent.der --raw
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/thinned (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/thinned
+
+MkDir /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/unthinned (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /bin/mkdir -p /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/cswapp/feed-bag/feed-bag/Assets.xcassets (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool /Users/cswapp/feed-bag/feed-bag/Assets.xcassets --compile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_dependencies --output-partial-info-plist /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphoneos --bundle-identifier com.Swappfunc.feed-bag --generate-swift-asset-symbols /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app /Users/cswapp/feed-bag/feed-bag/Assets.xcassets (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/usr/bin/actool /Users/cswapp/feed-bag/feed-bag/Assets.xcassets --compile /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphoneos
+objc[83310]: Class _NoAnimationDelegate is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23A8464/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore (0x143ba4130) and /Library/Developer/CoreSimulator/Volumes/iOS_23A8464/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore (0x140d0d198). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/* com.apple.actool.compilation-results */
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist_thinned
+/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver feed-bag normal arm64 com.apple.xcode.tools.swift.compiler (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-SwiftDriver -- /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name feed_bag -Onone -enforce-exclusivity\=checked @/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/cswapp/feed-bag/.derivedDataCursor3/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache -output-file-map /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -sdk-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag_const_extract_protocols.json -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-generated-files.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-own-target-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-target-headers.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-project-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/include -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources-normal/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag-Swift.h -working-directory /Users/cswapp/feed-bag -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ptrcheck-4YDNQHLM1FXCPS7T13ACQSXEO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdbool-9RNSWSK6KAE8PLYA33LDS8UEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_SwiftConcurrencyShims-431INOJS4Y00NGHM5PGGNYD61.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ActivityKit-EEISYX7VQS9PH25XS3OZL60KC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdarg-F1F6F77GFLI1V4LJI8ZVE8HIN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftShims-DQFMKEBI5LR52ZO9C6KQD4K0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_float-8G6KGMS2R3ZYIDQJOB18P3UNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stddef-E7OWS43YC0MEX3CXKDUKYHU46.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/DeveloperToolsSupport-91T7YXHJJ0Q9SM5A5LLMG9AKK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_AvailabilityInternal-4HRSHMM6QF5D0D5EYBVWMR8WO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ptrauth-B26HYNGAIW7OJ2VJIVPMS2SVH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation1-DO38SE2UUVQNUS2WI9HV6A67E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ExtensionFoundation-6RYIOYJHKX9PUK55O0DIOBMZ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation2-D7SC6371QNMQ1L82BZ1727GTX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_limits-89LAV0HZFTL9W7R6Z6BHFHVI7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_tgmath-7T9Q89O0UEVOV5BBTOODAM0IJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdint-8NKCSISEALO7DWSYFCQZJ0N1L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/sys_types-A1KLDCNJY15S525IO2EQSTKPB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_stdatomic-1XZN4K3COFOQMGAXGVEPSF55W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_intrinsics-2X939ITV4I0IU4QS8ORVYP1DG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_DarwinFoundation3-83R8PVXMXH5BNMXOQLLTG438H.pcm
+
+LinkAssetCatalog /Users/cswapp/feed-bag/feed-bag/Assets.xcassets (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-linkAssetCatalog --thinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/thinned --thinned-dependencies /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist_unthinned --output /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app --plist-output /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/feed-bag.app/Assets.car (in target 'feed-bag' from project 'feed-bag')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/simd-E6OT7AXN5QC32LYTRE2FV604U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_Builtin_inttypes-3AZOUSOCL99TQM1OUINWGB1GT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Darwin-5KSLH4J8Q5PVL470FH963AV2V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Spatial-BXRY90M3J3XB3IGU7DNOT1GP2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ObjectiveC-2OU8VH3RH83NN9OJP5AOLQCSJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/MachO-4GV1V82C98TK1V1748DL0V47Q.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagGroup.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagLiveActivityHelper.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagShared.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BabyLogModels.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os_object-DJB5PDC3FRI2WX4QVP47BAMTP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os_workgroup-2TL17RB90EN37FXT566BA7H4S.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagActivityPersistence.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Dispatch-58HCX0FG8K4CLIUGBQ4KXUBA9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/XPC-8MKOC0GA1DLU4DATA8D6P2K40.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/dnssd-7MX9I023UCOBT5YLROXE9B0NK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreFoundation-F3QTNCBMFKDFAPPD8FNPUB9I4.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedingIntents.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/os-23GVI5GEORTUVUVMAZXELDRJI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CFNetwork-ADJAR605ACXUUAGCS5MELZBUR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Security-E1OSHBY58RN4R9LLL1IQVPUFJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreGraphics-6LHVILTJ8VYGAMKBY8EYQDF6W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Foundation-F0Q83RRC690P4BV2HVYHUQ2NV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreText-3CINSVAO77OF05S0OQ89PNAQB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/ImageIO-4BAL4M9A60AWY7VRVF9AJ8O0T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Network-3X4V8KR4RWDHDM5D15F12AP5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreTransferable-DXO716NMC1VFZM69ZGRQXNHLA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Accessibility-EZAOBZIC8I9WFDFSGYYAPMMV0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/AppIntents-4NCIF2MLQQNETGA2PB66JP58E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/_LocationEssentials-EA06LYTDV0W3NPFB4DMWFM2GL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Symbols-C7RV9NMSP8PUV1D716NKB406T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/FileProvider-DV5XBCNNJITYWRU0M91YQNQ9O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreData-3RFKYSAZRUMBQMX8II12HGC19.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/IOSurface-DVYY15P9C1FETQ3MY1584N9K6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/OSLog-3LF82X3IK3UNHLY0BN3SP1MN4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UIUtilities-EHEM7OTOX11R82ICP1958ZWQG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/RelevanceKit-7GLM26WKF4VBKQSXXL1WA3YSZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreLocation-82BFXVUNFB4Q8ETXVUD6EMCOK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UserNotifications-4FK9Z6Q42IEAN5TJ713UVD8OT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Metal-1DMJ5S5F6DK7676EVSOTM9LY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/OpenGLES-5J5WZRXGLCKRKC89N8OC8B7H4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/DataDetection-DI764VFX2KCA47DNUPIQJKY8H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UniformTypeIdentifiers-F3X2LC77OU2UZ67OFSSTQE9KO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreSpotlight-E34IG043TCJ9YCDMU5FAA4MAJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreVideo-ACHHAYTFBLKINFMJRJROMP9YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/QuartzCore-4UWLBFYM4KDRW8R4VFLN0NCU1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/CoreImage-ETA5XSI6XX81FHLY8YOQW89H6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftUICore-11BMDNXMWRZXQCKT8FUOQS7AQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/UIKit-4U5H5JPVVOIVGKVL5UFSA2H6T.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagWidgetsBundle.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeedBagLiveActivity.swift (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+SwiftDriver\ Compilation FeedBagWidgetsExtension normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    builtin-Swift-Compilation -- /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name FeedBagWidgetsExtension -Onone -enforce-exclusivity\=checked @/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/cswapp/feed-bag/.derivedDataCursor3/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache -output-file-map /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -sdk-module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_const_extract_protocols.json -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-generated-files.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-own-target-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-all-target-headers.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-project-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/include -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources-normal/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-Swift.h -working-directory /Users/cswapp/feed-bag -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/FeedBagWidgetsExtension.debug.dylib normal (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0 -dynamiclib -isysroot /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -O0 -L/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -filelist /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.LinkFileList -install_name @rpath/FeedBagWidgetsExtension.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension_dependency_info.dat -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension.swiftmodule @/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/Objects-normal/arm64/FeedBagWidgetsExtension-linker-args.resp -Xlinker -alias -Xlinker _NSExtensionMain -Xlinker ___debug_main_executable_dylib_entry_point -framework WidgetKit -framework SwiftUI -framework ActivityKit -framework AppIntents -Xlinker -no_adhoc_codesign -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/FeedBagWidgetsExtension.debug.dylib
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/SwiftUI-17A16FXZ8A0WFHFC0DZR8239V.pcm
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ SceneDelegate.swift,\ FeedBagGroup.swift /Users/cswapp/feed-bag/feed-bag/AppDelegate.swift /Users/cswapp/feed-bag/feed-bag/SceneDelegate.swift /Users/cswapp/feed-bag/Shared/FeedBagGroup.swift (in target 'feed-bag' from project 'feed-bag')
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/AppDelegate.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/SceneDelegate.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagGroup.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ feed_bag (in target 'feed-bag' from project 'feed-bag')
+Failed frontend command:
+/Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/cswapp/feed-bag/Shared/BabyLogModels.swift /Users/cswapp/feed-bag/Shared/FeedBagActivityPersistence.swift /Users/cswapp/feed-bag/Shared/FeedBagLiveActivityHelper.swift /Users/cswapp/feed-bag/feed-bag/Models/BabyLog+SessionEvent.swift /Users/cswapp/feed-bag/feed-bag/Services/AppGroup.swift /Users/cswapp/feed-bag/feed-bag/Services/LiveActivityManager.swift /Users/cswapp/feed-bag/feed-bag/Services/LogStore.swift /Users/cswapp/feed-bag/feed-bag/Settings/UserSettings.swift /Users/cswapp/feed-bag/feed-bag/starting-files/Date+EndOfDay.swift /Users/cswapp/feed-bag/feed-bag/starting-files/HapticsHelper.swift /Users/cswapp/feed-bag/feed-bag/starting-files/NNCompactCalendarView.swift /Users/cswapp/feed-bag/feed-bag/starting-files/NNPrimaryButton.swift /Users/cswapp/feed-bag/feed-bag/starting-files/SessionEvent.swift /Users/cswapp/feed-bag/feed-bag/starting-files/UIFont+Extensions.swift /Users/cswapp/feed-bag/feed-bag/starting-files/UIViewController+BottomPalette.swift /Users/cswapp/feed-bag/feed-bag/Utilities/AppAccentColor.swift /Users/cswapp/feed-bag/feed-bag/Utilities/AppHaptics.swift /Users/cswapp/feed-bag/feed-bag/Utilities/UIBlurEffect+Ext.swift /Users/cswapp/feed-bag/feed-bag/Utilities/UIView+SlideFadeAnimation.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/DiaperLogViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/FeedingDetailViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/LogDetailViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/MainViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/SettingsViewController.swift /Users/cswapp/feed-bag/feed-bag/Views/ActiveFeedingBannerView.swift /Users/cswapp/feed-bag/feed-bag/Views/DayNavigatorPaletteView.swift /Users/cswapp/feed-bag/feed-bag/Views/DaySectionHeaderView.swift /Users/cswapp/feed-bag/feed-bag/Views/LogCell.swift /Users/cswapp/feed-bag/feed-bag/Views/ManualFeedingEntrySheets.swift /Users/cswapp/feed-bag/feed-bag/Views/NNEmptyStateView.swift /Users/cswapp/feed-bag/feed-bag/Views/NNSmallPrimaryButton.swift /Users/cswapp/feed-bag/feed-bag/AppDelegate.swift /Users/cswapp/feed-bag/feed-bag/SceneDelegate.swift /Users/cswapp/feed-bag/Shared/FeedBagGroup.swift /Users/cswapp/feed-bag/Shared/FeedBagShared.swift /Users/cswapp/feed-bag/Shared/FeedingIntents.swift /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.swift -target arm64-apple-ios26.0 -module-can-import-version DeveloperToolsSupport 23.0.4 23.0.4 -module-can-import-version SwiftUI 7.0.84.1 7.0.84 -module-can-import-version UIKit 9088.1.113 9088.1.113 -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libAppIntentsMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#AppIntentsMacros -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -I /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -F /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -module-cache-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -enforce-exclusivity\=checked -Onone -D DEBUG -serialize-debugging-options -const-gather-protocols-file /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag_const_extract_protocols.json -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -default-isolation\=MainActor -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/cswapp/feed-bag/.derivedDataCursor3/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/cswapp/feed-bag -enable-anonymous-context-mangled-names -file-compilation-dir /Users/cswapp/feed-bag -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/SDKStatCaches.noindex/iphoneos26.0-23A339-0f53b02c8474e8e9b7a75290ef5106fd.sdkstatcache -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-generated-files.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-own-target-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-all-target-headers.hmap -Xcc -iquote -Xcc /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/feed-bag-project-headers.hmap -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/include -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources-normal/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/arm64 -Xcc -I/Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name feed_bag -frontend-parseable-output -disable-clang-spi -target-sdk-version 26.0 -target-sdk-name iphoneos26.0 -clang-target arm64-apple-ios26.0 -in-process-plugin-server-path /Applications/Xcode-26.0.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag.swiftdoc -emit-module-source-info-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag.swiftsourceinfo -emit-objc-header-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag-Swift.h -serialize-diagnostics-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag-primary-emit-module.dia -emit-dependencies-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed-bag-primary-emit-module.d -o /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag.swiftmodule -emit-abi-descriptor-path /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/Objects-normal/arm64/feed_bag.abi.json
+
+EmitSwiftModule normal arm64 (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift:33:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/DiaperLogViewController.swift:50:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/FeedingDetailViewController.swift:116:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/MainViewController.swift:361:17: error: 'viewWillAppear' has already been overridden
+  override func viewWillAppear(_ animated: Bool) {
+                ^
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/MainViewController.swift:161:17: note: 'viewWillAppear' previously overridden here
+  override func viewWillAppear(_ animated: Bool) {
+                ^
+/Users/cswapp/feed-bag/feed-bag/Views/ManualFeedingEntrySheets.swift:288:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+/Users/cswapp/feed-bag/feed-bag/Views/ManualFeedingEntrySheets.swift:631:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+
+SwiftCompile normal arm64 Compiling\ MainViewController.swift,\ SettingsViewController.swift,\ ActiveFeedingBannerView.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/MainViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/SettingsViewController.swift /Users/cswapp/feed-bag/feed-bag/Views/ActiveFeedingBannerView.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/MainViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/SettingsViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/ActiveFeedingBannerView.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ ManualFeedingEntrySheets.swift,\ NNEmptyStateView.swift,\ NNSmallPrimaryButton.swift /Users/cswapp/feed-bag/feed-bag/Views/ManualFeedingEntrySheets.swift /Users/cswapp/feed-bag/feed-bag/Views/NNEmptyStateView.swift /Users/cswapp/feed-bag/feed-bag/Views/NNSmallPrimaryButton.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/ManualFeedingEntrySheets.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/NNEmptyStateView.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/NNSmallPrimaryButton.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ FeedBagShared.swift,\ FeedingIntents.swift,\ GeneratedAssetSymbols.swift /Users/cswapp/feed-bag/Shared/FeedBagShared.swift /Users/cswapp/feed-bag/Shared/FeedingIntents.swift /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagShared.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedingIntents.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/feed-bag.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ BabyLogModels.swift,\ FeedBagActivityPersistence.swift,\ FeedBagLiveActivityHelper.swift,\ BabyLog+SessionEvent.swift /Users/cswapp/feed-bag/Shared/BabyLogModels.swift /Users/cswapp/feed-bag/Shared/FeedBagActivityPersistence.swift /Users/cswapp/feed-bag/Shared/FeedBagLiveActivityHelper.swift /Users/cswapp/feed-bag/feed-bag/Models/BabyLog+SessionEvent.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/BabyLogModels.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagActivityPersistence.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/Shared/FeedBagLiveActivityHelper.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Models/BabyLog+SessionEvent.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ Date+EndOfDay.swift,\ HapticsHelper.swift,\ NNCompactCalendarView.swift /Users/cswapp/feed-bag/feed-bag/starting-files/Date+EndOfDay.swift /Users/cswapp/feed-bag/feed-bag/starting-files/HapticsHelper.swift /Users/cswapp/feed-bag/feed-bag/starting-files/NNCompactCalendarView.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/Date+EndOfDay.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/HapticsHelper.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/NNCompactCalendarView.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ UIBlurEffect+Ext.swift,\ UIView+SlideFadeAnimation.swift,\ BathLogViewController.swift /Users/cswapp/feed-bag/feed-bag/Utilities/UIBlurEffect+Ext.swift /Users/cswapp/feed-bag/feed-bag/Utilities/UIView+SlideFadeAnimation.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Utilities/UIBlurEffect+Ext.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Utilities/UIView+SlideFadeAnimation.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift:33:19: error: method does not override any method from its superclass
+    override func tintColorDidChange() {
+    ~~~~~~~~      ^
+/Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift:34:15: error: value of type 'UIViewController' has no member 'tintColorDidChange'
+        super.tintColorDidChange()
+        ~~~~~ ^~~~~~~~~~~~~~~~~~
+
+SwiftCompile normal arm64 Compiling\ UIViewController+BottomPalette.swift,\ AppAccentColor.swift,\ AppHaptics.swift /Users/cswapp/feed-bag/feed-bag/starting-files/UIViewController+BottomPalette.swift /Users/cswapp/feed-bag/feed-bag/Utilities/AppAccentColor.swift /Users/cswapp/feed-bag/feed-bag/Utilities/AppHaptics.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/UIViewController+BottomPalette.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Utilities/AppAccentColor.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Utilities/AppHaptics.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ DayNavigatorPaletteView.swift,\ DaySectionHeaderView.swift,\ LogCell.swift /Users/cswapp/feed-bag/feed-bag/Views/DayNavigatorPaletteView.swift /Users/cswapp/feed-bag/feed-bag/Views/DaySectionHeaderView.swift /Users/cswapp/feed-bag/feed-bag/Views/LogCell.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/DayNavigatorPaletteView.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/DaySectionHeaderView.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/Views/LogCell.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ NNPrimaryButton.swift,\ SessionEvent.swift,\ UIFont+Extensions.swift /Users/cswapp/feed-bag/feed-bag/starting-files/NNPrimaryButton.swift /Users/cswapp/feed-bag/feed-bag/starting-files/SessionEvent.swift /Users/cswapp/feed-bag/feed-bag/starting-files/UIFont+Extensions.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/NNPrimaryButton.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/SessionEvent.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/starting-files/UIFont+Extensions.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 Compiling\ DiaperLogViewController.swift,\ FeedingDetailViewController.swift,\ LogDetailViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/DiaperLogViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/FeedingDetailViewController.swift /Users/cswapp/feed-bag/feed-bag/ViewControllers/LogDetailViewController.swift (in target 'feed-bag' from project 'feed-bag')
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/DiaperLogViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/FeedingDetailViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/LogDetailViewController.swift (in target 'feed-bag' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    
+
+ConstructStubExecutorLinkFileList /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-ExecutorLinkFileList-normal-arm64.txt (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+    cd /Users/cswapp/feed-bag
+    construct-stub-executor-link-file-list /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Products/Debug-iphoneos/FeedBagWidgetsExtension.appex/FeedBagWidgetsExtension.debug.dylib /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.0.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/cswapp/feed-bag/.derivedDataCursor3/Build/Intermediates.noindex/feed-bag.build/Debug-iphoneos/FeedBagWidgetsExtension.build/FeedBagWidgetsExtension-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'FeedBagWidgetsExtension' from project 'feed-bag')
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftEmitModule normal arm64 Emitting\ module\ for\ feed_bag (in target 'feed-bag' from project 'feed-bag')
+	EmitSwiftModule normal arm64 (in target 'feed-bag' from project 'feed-bag')
+	SwiftCompile normal arm64 /Users/cswapp/feed-bag/feed-bag/ViewControllers/BathLogViewController.swift (in target 'feed-bag' from project 'feed-bag')
+	Building project feed-bag with scheme feed-bag
+(4 failures)

@@ -16,7 +16,35 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        window = UIWindow(frame: windowScene.coordinateSpace.bounds)
+        window?.windowScene = windowScene
+        window?.tintColor = UserSettings.accentColor.uiColor
+        window?.rootViewController = UINavigationController(rootViewController: MainViewController(nibName: nil, bundle: nil))
+        window?.makeKeyAndVisible()
+        if let url = connectionOptions.urlContexts.first?.url {
+            deliverOpenActiveFeedingDeepLinkIfNeeded(url)
+        }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else { return }
+        deliverOpenActiveFeedingDeepLinkIfNeeded(url)
+    }
+
+    /// Live Activity `widgetURL` opens `feedbag://active-feeding`; scene receives it here (and in `connectionOptions` on cold launch).
+    private func deliverOpenActiveFeedingDeepLinkIfNeeded(_ url: URL) {
+        guard FeedBagDeepLink.matchesOpenActiveFeeding(url) else { return }
+        routeOpenActiveFeedingDeepLink()
+    }
+
+    /// Also used from `AppDelegate.application(_:open:options:)` when the URL is not routed through the scene.
+    func routeOpenActiveFeedingDeepLink() {
+        DispatchQueue.main.async { [weak self] in
+            guard let nav = self?.window?.rootViewController as? UINavigationController,
+                  let main = nav.viewControllers.first as? MainViewController else { return }
+            main.presentActiveFeedingFromLiveActivityDeepLink()
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -27,8 +55,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
+        // Live Activity + main list sync happens in `MainViewController` on
+        // `UIApplication.didBecomeActiveNotification` so the UI updates after ActivityKit hydrates.
     }
 
     func sceneWillResignActive(_ scene: UIScene) {
