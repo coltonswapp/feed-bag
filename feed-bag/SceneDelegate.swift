@@ -17,25 +17,29 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene) else { return }
-        window = UIWindow(frame: windowScene.coordinateSpace.bounds)
-        window?.windowScene = windowScene
+        window = UIWindow(windowScene: windowScene)
+        UserSettings.applyFeedingPreferenceDefaultsFromLocaleIfNeeded()
+        UserSettings.mirrorFeedingPreferencesToAppGroup()
         window?.tintColor = UserSettings.accentColor.uiColor
         window?.rootViewController = UINavigationController(rootViewController: MainViewController(nibName: nil, bundle: nil))
         window?.makeKeyAndVisible()
         if let url = connectionOptions.urlContexts.first?.url {
-            deliverOpenActiveFeedingDeepLinkIfNeeded(url)
+            handleIncomingDeepLink(url)
         }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let url = URLContexts.first?.url else { return }
-        deliverOpenActiveFeedingDeepLinkIfNeeded(url)
+        handleIncomingDeepLink(url)
     }
 
-    /// Live Activity `widgetURL` opens `feedbag://active-feeding`; scene receives it here (and in `connectionOptions` on cold launch).
-    private func deliverOpenActiveFeedingDeepLinkIfNeeded(_ url: URL) {
-        guard FeedBagDeepLink.matchesOpenActiveFeeding(url) else { return }
-        routeOpenActiveFeedingDeepLink()
+    /// Routes both the Live Activity `feedbag://active-feeding` link and the widget `feedbag://add-bottle` quick-add link.
+    private func handleIncomingDeepLink(_ url: URL) {
+        if FeedBagDeepLink.matchesOpenActiveFeeding(url) {
+            routeOpenActiveFeedingDeepLink()
+        } else if FeedBagDeepLink.matchesOpenAddBottle(url) {
+            routeOpenAddBottleDeepLink()
+        }
     }
 
     /// Also used from `AppDelegate.application(_:open:options:)` when the URL is not routed through the scene.
@@ -44,6 +48,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             guard let nav = self?.window?.rootViewController as? UINavigationController,
                   let main = nav.viewControllers.first as? MainViewController else { return }
             main.presentActiveFeedingFromLiveActivityDeepLink()
+        }
+    }
+
+    func routeOpenAddBottleDeepLink() {
+        DispatchQueue.main.async { [weak self] in
+            guard let nav = self?.window?.rootViewController as? UINavigationController,
+                  let main = nav.viewControllers.first as? MainViewController else { return }
+            main.presentAddBottleFromWidgetDeepLink()
         }
     }
 

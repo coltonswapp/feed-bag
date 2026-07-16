@@ -56,19 +56,33 @@ final class LogDetailViewController: UIViewController {
             let tf = DateFormatter()
             tf.dateStyle = .medium
             tf.timeStyle = .short
-            var s = "Started: \(tf.string(from: d.startTime))\n"
-            if let end = d.endTime {
-                s += "Ended: \(tf.string(from: end))\n"
-            }
-            func fmt(_ sec: TimeInterval) -> String {
-                let m = Int(sec) / 60
-                let rs = Int(sec) % 60
-                return "\(m)m \(rs)s"
-            }
-            s += "Left: \(fmt(d.leftBreastDuration))\n"
-            s += "Right: \(fmt(d.rightBreastDuration))\n"
-            if let total = log.totalFeedingDuration {
-                s += "Total: \(fmt(total))"
+            let s: String
+            if d.sessionKind == .bottle {
+                var lines: [String] = ["Fed: \(tf.string(from: d.startTime))"]
+                let u = UserSettings.bottleVolumeDisplayUnit
+                if let ml = d.bottleVolumeML, ml > 0 {
+                    lines.append("Volume: \(u.format(volumeML: ml))")
+                }
+                if let k = d.bottleLiquidKind {
+                    lines.append("Type: \(k.summaryLabel)")
+                }
+                s = lines.joined(separator: "\n")
+            } else {
+                var lines: [String] = ["Started: \(tf.string(from: d.startTime))"]
+                if let end = d.endTime {
+                    lines.append("Ended: \(tf.string(from: end))")
+                }
+                func fmt(_ sec: TimeInterval) -> String {
+                    let m = Int(sec) / 60
+                    let rs = Int(sec) % 60
+                    return "\(m)m \(rs)s"
+                }
+                lines.append("Left: \(fmt(d.leftBreastDuration))")
+                lines.append("Right: \(fmt(d.rightBreastDuration))")
+                if let total = log.totalFeedingDuration {
+                    lines.append("Total: \(fmt(total))")
+                }
+                s = lines.joined(separator: "\n")
             }
             statsLabel.text = s
         } else {

@@ -7,6 +7,9 @@ import UIKit
 
 extension Notification.Name {
     static let appAccentColorDidChange = Notification.Name("feedbag.appAccentColorDidChange")
+    static let feedBagFeedingPreferencesDidChange =
+        Notification.Name("feedbag.feedBagFeedingPreferencesDidChange")
+    static let logListStyleDidChange = Notification.Name("feedbag.logListStyleDidChange")
 }
 
 extension AppAccentColor {

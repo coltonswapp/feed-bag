@@ -32,21 +32,5 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
 
-    /// Fallback when the system delivers the Live Activity URL via the app delegate instead of `SceneDelegate`.
-    func application(
-        _ app: UIApplication,
-        open url: URL,
-        options: [UIApplication.OpenURLOptionsKey: Any] = [:]
-    ) -> Bool {
-        guard FeedBagDeepLink.matchesOpenActiveFeeding(url) else { return false }
-        DispatchQueue.main.async {
-            for scene in UIApplication.shared.connectedScenes {
-                (scene.delegate as? SceneDelegate)?.routeOpenActiveFeedingDeepLink()
-            }
-        }
-        return true
-    }
-
-
 }
 

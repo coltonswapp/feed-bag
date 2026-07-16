@@ -2,6 +2,7 @@
 //  FeedBagActivityPersistence.swift
 //
 
+import ActivityKit
 import Foundation
 import os
 
@@ -78,6 +79,28 @@ public enum FeedBagActivityPersistence {
     }
 
     public static func loadActiveFeedingSnapshot() -> FeedingActivityAttributes.ContentState? {
+        validatedActiveFeedingSnapshotFromDisk()
+    }
+
+    /// Widget timelines only — clears orphaned `isActive` snapshots that have no ActivityKit session and no
+    /// persisted activity id, so stale files cannot permanently block idle “last feeding” UI. The main app
+    /// keeps using ``loadActiveFeedingSnapshot()`` so reinstall / snapshot recovery stays intact.
+    public static func loadActiveFeedingSnapshotForWidgetDisplay() -> FeedingActivityAttributes.ContentState? {
+        guard let state = validatedActiveFeedingSnapshotFromDisk() else { return nil }
+        let activitiesEmpty = Activity<FeedingActivityAttributes>.activities.isEmpty
+        let noPersistedId = loadActivityID() == nil
+        if activitiesEmpty, noPersistedId {
+            clearActiveFeedingSnapshot(
+                reason:
+                    "loadActiveFeedingSnapshotForWidgetDisplay: orphan on-disk snapshot (no Activity, no persisted id)"
+            )
+            return nil
+        }
+        return state
+    }
+
+    /// Decode + sanity checks shared by app recovery and widgets.
+    private static func validatedActiveFeedingSnapshotFromDisk() -> FeedingActivityAttributes.ContentState? {
         guard let url = activeFeedingSnapshotURL() else {
             abandonedLog.warning("snapshot load: no app group container")
             return nil

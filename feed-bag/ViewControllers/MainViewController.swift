@@ -9,32 +9,12 @@ final class MainViewController: UIViewController {
   private let logStore = LogStore.shared
   private let dayNavigatorView = DayNavigatorPaletteView()
 
-  private let dayPagingScrollView: UIScrollView = {
-    let s = UIScrollView()
-    s.translatesAutoresizingMaskIntoConstraints = false
-    s.isPagingEnabled = true
-    s.isScrollEnabled = false
-    s.showsHorizontalScrollIndicator = false
-    s.showsVerticalScrollIndicator = false
-    s.bounces = false
-    s.contentInsetAdjustmentBehavior = .never
-    s.clipsToBounds = false
-    return s
-  }()
+  private let dayPageViewController = UIPageViewController(
+    transitionStyle: .scroll,
+    navigationOrientation: .horizontal
+  )
 
-  private let pagingContentView: UIView = {
-    let v = UIView()
-    v.translatesAutoresizingMaskIntoConstraints = false
-    return v
-  }()
-
-  private var pageCollectionViews: [UICollectionView] = []
-  private var pageHeroBackdrops: [ScrollingHeroBackdropView] = []
-  /// Slot 0 = day before center, 1 = `selectedDate`, 2 = day after; `nil` = out of allowed range (empty page).
-  private var pageDates: [Date?] = [nil, nil, nil]
-
-  private var pagingOffsetAnimator: UIViewPropertyAnimator?
-  private var isPageTurnAnimating = false
+  private var isDayPageTurnAnimating = false
 
   private let startFeedingButton: NNPrimaryButton = {
     let b = NNPrimaryButton(
@@ -100,8 +80,8 @@ final class MainViewController: UIViewController {
 
   private var logButtonWidthConstraint: NSLayoutConstraint?
 
-  /// Set before `selectedDate` when changing day via navigator so `reloadList()` can match slide direction (+1 next, −1 previous).
-  private var pendingDayStepDelta: Int?
+  /// When set, `selectedDate` is applied after an arrow-driven page turn completes.
+  private var pendingSelectedDateAfterPageTurn: Date?
 
   private var selectedDate: Date = Calendar.current.startOfDay(for: Date()) {
     didSet {
@@ -133,14 +113,7 @@ final class MainViewController: UIViewController {
     )
 
     dayNavigatorView.onStepDay = { [weak self] delta in
-      guard let self else { return }
-      let cal = Calendar.current
-      guard let next = cal.date(byAdding: .day, value: delta, to: self.selectedDate) else {
-        self.pendingDayStepDelta = nil
-        return
-      }
-      self.pendingDayStepDelta = delta
-      self.selectedDate = cal.startOfDay(for: next)
+      guard let self, self.stepDay(by: delta) else { return }
       AppHaptics.superLight()
     }
     dayNavigatorView.onCenterTapped = { [weak self] in self?.presentDayJumpSheet() }
@@ -162,6 +135,18 @@ final class MainViewController: UIViewController {
       name: .appAccentColorDidChange,
       object: nil
     )
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(feedingPreferencesDidChangeNotification),
+      name: .feedBagFeedingPreferencesDidChange,
+      object: nil
+    )
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(logListStyleDidChangeNotification),
+      name: .logListStyleDidChange,
+      object: nil
+    )
 
     reloadList()
   }
@@ -171,6 +156,19 @@ final class MainViewController: UIViewController {
     NotificationCenter.default.removeObserver(
       self, name: UIApplication.didBecomeActiveNotification, object: nil)
     NotificationCenter.default.removeObserver(self, name: .appAccentColorDidChange, object: nil)
+    NotificationCenter.default.removeObserver(
+      self, name: .feedBagFeedingPreferencesDidChange, object: nil)
+    NotificationCenter.default.removeObserver(self, name: .logListStyleDidChange, object: nil)
+  }
+
+  @objc private func logListStyleDidChangeNotification() {
+    guard let page = currentDayPage else { return }
+    page.collectionView.setCollectionViewLayout(createLayout(for: page.day), animated: true)
+    page.collectionView.reloadData()
+  }
+
+  @objc private func feedingPreferencesDidChangeNotification() {
+    reloadAllPages()
   }
 
   @objc private func appAccentColorDidChangeNotification() {
@@ -183,32 +181,30 @@ final class MainViewController: UIViewController {
     view.window?.tintColor = accent
     startFeedingButton.replaceAccentBackground(accent)
     activeFeedingBanner.syncAccentFill()
-    for backdrop in pageHeroBackdrops {
-      backdrop.refreshHeroGradient()
-    }
-    pageCollectionViews.forEach { $0.reloadData() }
+    currentDayPage?.heroBackdrop.refreshHeroGradient()
+    currentDayPage?.collectionView.reloadData()
   }
 
   // MARK: - Layout
 
-  private func createLayout(forPageIndex pageIndex: Int) -> UICollectionViewCompositionalLayout {
-    UICollectionViewCompositionalLayout { [weak self] sectionIndex, _ in
+  private func createLayout(for day: Date) -> UICollectionViewCompositionalLayout {
+    UICollectionViewCompositionalLayout { [weak self] sectionIndex, layoutEnvironment in
       guard let self else { return nil }
-      let kinds = self.dayListSections(forPageIndex: pageIndex)
+      let kinds = self.dayListSections(for: day)
       guard sectionIndex < kinds.count else { return nil }
       switch kinds[sectionIndex] {
       case .empty:
         let section = Self.makeEstimatedSection(
-          estimatedHeight: 56, insets: .init(top: 8, leading: 16, bottom: 12, trailing: 16))
+          estimatedHeight: 56, insets: .init(top: 8, leading: Self.logSectionHorizontalInset, bottom: 12, trailing: Self.logSectionHorizontalInset))
         section.interGroupSpacing = 8
         return section
 
       case .dashboard:
         let section = Self.makeEstimatedSection(
           estimatedHeight: 104,
-          insets: .init(top: 8, leading: 16, bottom: 4, trailing: 16))
+          insets: .init(top: 8, leading: Self.logSectionHorizontalInset, bottom: 4, trailing: Self.logSectionHorizontalInset))
         section.interGroupSpacing = 8
-        if self.shouldShowDayLogHeader(forPageIndex: pageIndex) {
+        if self.shouldShowDayLogHeader(for: day) {
           let header = NSCollectionLayoutBoundarySupplementaryItem(
             layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(36)),
             elementKind: UICollectionView.elementKindSectionHeader,
@@ -218,33 +214,67 @@ final class MainViewController: UIViewController {
         }
         return section
 
-      case .morningLogs:
-        let section = Self.makeEstimatedSection(
-          estimatedHeight: 56,
-          insets: .init(top: 4, leading: 16, bottom: 4, trailing: 16))
-        section.interGroupSpacing = 8
-        let header = NSCollectionLayoutBoundarySupplementaryItem(
-          layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(36)),
-          elementKind: UICollectionView.elementKindSectionHeader,
-          alignment: .top
-        )
-        section.boundarySupplementaryItems = [header]
-        return section
+      case .morningLogs, .afternoonLogs:
+        let bottomInset: CGFloat = kinds[sectionIndex] == .afternoonLogs ? 12 : 4
+        switch UserSettings.logListStyle {
+        case .grouped, .compact:
+          var listConfiguration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+          listConfiguration.backgroundColor = .clear
+          listConfiguration.headerMode = .supplementary
+          listConfiguration.showsSeparators = true
+          let section = NSCollectionLayoutSection.list(
+            using: listConfiguration, layoutEnvironment: layoutEnvironment)
+          section.contentInsets = NSDirectionalEdgeInsets(
+            top: 4,
+            leading: Self.listGroupedSectionHorizontalInset,
+            bottom: bottomInset,
+            trailing: Self.listGroupedSectionHorizontalInset)
+          let header = NSCollectionLayoutBoundarySupplementaryItem(
+            layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(36)),
+            elementKind: UICollectionView.elementKindSectionHeader,
+            alignment: .top
+          )
+          section.boundarySupplementaryItems = [header]
+          return section
 
-      case .afternoonLogs:
-        let section = Self.makeEstimatedSection(
-          estimatedHeight: 56,
-          insets: .init(top: 4, leading: 16, bottom: 12, trailing: 16))
-        section.interGroupSpacing = 8
-        let header = NSCollectionLayoutBoundarySupplementaryItem(
-          layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(36)),
-          elementKind: UICollectionView.elementKindSectionHeader,
-          alignment: .top
-        )
-        section.boundarySupplementaryItems = [header]
-        return section
+        case .cards:
+          let section = Self.makeFixedHeightSection(
+            height: LogCell.preferredRowHeight(for: .cards),
+            insets: .init(
+              top: 4, leading: Self.logSectionHorizontalInset, bottom: bottomInset,
+              trailing: Self.logSectionHorizontalInset))
+          section.interGroupSpacing = 8
+          let header = NSCollectionLayoutBoundarySupplementaryItem(
+            layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(36)),
+            elementKind: UICollectionView.elementKindSectionHeader,
+            alignment: .top
+          )
+          section.boundarySupplementaryItems = [header]
+          return section
+        }
       }
     }
+  }
+
+  /// Horizontal inset for spaced card rows and the dashboard.
+  private static let logSectionHorizontalInset: CGFloat = 16
+
+  /// Standard insetGrouped section margin (matches Settings on iPhone).
+  private static let listGroupedSectionHorizontalInset: CGFloat = 20
+
+  private static func makeFixedHeightSection(
+    height: CGFloat, insets: NSDirectionalEdgeInsets
+  ) -> NSCollectionLayoutSection {
+    let item = NSCollectionLayoutItem(
+      layoutSize: .init(
+        widthDimension: .fractionalWidth(1), heightDimension: .absolute(height)))
+    let group = NSCollectionLayoutGroup.vertical(
+      layoutSize: .init(
+        widthDimension: .fractionalWidth(1), heightDimension: .absolute(height)),
+      subitems: [item])
+    let section = NSCollectionLayoutSection(group: group)
+    section.contentInsets = insets
+    return section
   }
 
   private static func makeEstimatedSection(
@@ -274,8 +304,10 @@ final class MainViewController: UIViewController {
   private static let dayNavigatorTopOffset: CGFloat = 0
   private static let dayNavigatorHeight: CGFloat = 68
   private static let dayNavigatorListGap: CGFloat = 8
-  /// Extra hero height above nominal top so top rubber-band doesn’t reveal empty space.
-  private static let heroBackdropOverscrollBleed: CGFloat = 120
+
+  private var currentDayPage: DayPageViewController? {
+    dayPageViewController.viewControllers?.first as? DayPageViewController
+  }
 
   private func configureCollectionView() {
     view.addSubview(navBarBlurView)
@@ -286,70 +318,14 @@ final class MainViewController: UIViewController {
       navBarBlurView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
     ])
 
-    view.addSubview(dayPagingScrollView)
-    dayPagingScrollView.addSubview(pagingContentView)
+    addChild(dayPageViewController)
+    dayPageViewController.view.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(dayPageViewController.view)
+    dayPageViewController.didMove(toParent: self)
+    dayPageViewController.dataSource = self
+    dayPageViewController.delegate = self
 
-    for pageIndex in 0..<3 {
-      let cv = UICollectionView(
-        frame: .zero, collectionViewLayout: createLayout(forPageIndex: pageIndex))
-      cv.translatesAutoresizingMaskIntoConstraints = false
-      cv.backgroundColor = .clear
-      cv.dataSource = self
-      cv.delegate = self
-      cv.alwaysBounceVertical = true
-      cv.keyboardDismissMode = .onDrag
-      cv.contentInsetAdjustmentBehavior = .never
-      cv.tag = pageIndex
-      cv.clipsToBounds = false
-
-      cv.register(LogCell.self, forCellWithReuseIdentifier: LogCell.reuseId)
-      cv.register(DaySummaryCell.self, forCellWithReuseIdentifier: DaySummaryCell.reuseId)
-      cv.register(EmptyStateCell.self, forCellWithReuseIdentifier: EmptyStateCell.reuseId)
-      cv.register(
-        DaySectionHeaderView.self,
-        forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
-        withReuseIdentifier: DaySectionHeaderView.reuseId
-      )
-
-      let heroBackdrop = ScrollingHeroBackdropView()
-      cv.insertSubview(heroBackdrop, at: 0)
-
-      pagingContentView.addSubview(cv)
-      pageCollectionViews.append(cv)
-      pageHeroBackdrops.append(heroBackdrop)
-    }
-
-    let guide = dayPagingScrollView.frameLayoutGuide
-    let content = dayPagingScrollView.contentLayoutGuide
-
-    NSLayoutConstraint.activate([
-      pagingContentView.leadingAnchor.constraint(equalTo: content.leadingAnchor),
-      pagingContentView.topAnchor.constraint(equalTo: content.topAnchor),
-      pagingContentView.trailingAnchor.constraint(equalTo: content.trailingAnchor),
-      pagingContentView.bottomAnchor.constraint(equalTo: content.bottomAnchor),
-      pagingContentView.heightAnchor.constraint(equalTo: guide.heightAnchor),
-      pagingContentView.widthAnchor.constraint(equalTo: guide.widthAnchor, multiplier: 3),
-
-      pageCollectionViews[0].leadingAnchor.constraint(equalTo: pagingContentView.leadingAnchor),
-      pageCollectionViews[0].topAnchor.constraint(equalTo: pagingContentView.topAnchor),
-      pageCollectionViews[0].bottomAnchor.constraint(equalTo: pagingContentView.bottomAnchor),
-      pageCollectionViews[0].widthAnchor.constraint(equalTo: guide.widthAnchor),
-
-      pageCollectionViews[1].leadingAnchor.constraint(
-        equalTo: pageCollectionViews[0].trailingAnchor),
-      pageCollectionViews[1].topAnchor.constraint(equalTo: pagingContentView.topAnchor),
-      pageCollectionViews[1].bottomAnchor.constraint(equalTo: pagingContentView.bottomAnchor),
-      pageCollectionViews[1].widthAnchor.constraint(equalTo: guide.widthAnchor),
-
-      pageCollectionViews[2].leadingAnchor.constraint(
-        equalTo: pageCollectionViews[1].trailingAnchor),
-      pageCollectionViews[2].topAnchor.constraint(equalTo: pagingContentView.topAnchor),
-      pageCollectionViews[2].trailingAnchor.constraint(equalTo: pagingContentView.trailingAnchor),
-      pageCollectionViews[2].bottomAnchor.constraint(equalTo: pagingContentView.bottomAnchor),
-      pageCollectionViews[2].widthAnchor.constraint(equalTo: guide.widthAnchor),
-    ])
-
-    view.insertSubview(dayNavigatorView, aboveSubview: dayPagingScrollView)
+    view.insertSubview(dayNavigatorView, aboveSubview: dayPageViewController.view)
     view.bringSubviewToFront(navBarBlurView)
     view.addSubview(actionView)
     view.insertSubview(actionBarBlurView, belowSubview: actionView)
@@ -360,10 +336,10 @@ final class MainViewController: UIViewController {
         equalTo: view.safeAreaLayoutGuide.topAnchor, constant: Self.dayNavigatorTopOffset),
       dayNavigatorView.heightAnchor.constraint(equalToConstant: Self.dayNavigatorHeight),
 
-      dayPagingScrollView.topAnchor.constraint(equalTo: view.topAnchor),
-      dayPagingScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-      dayPagingScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-      dayPagingScrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+      dayPageViewController.view.topAnchor.constraint(equalTo: view.topAnchor),
+      dayPageViewController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+      dayPageViewController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+      dayPageViewController.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
       actionBarBlurView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       actionBarBlurView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -397,24 +373,40 @@ final class MainViewController: UIViewController {
     configureScrollEdgeEffects()
   }
 
+  private func makeDayPageViewController(for day: Date) -> DayPageViewController {
+    let dayStart = Calendar.current.startOfDay(for: day)
+    let page = DayPageViewController(day: dayStart, layout: createLayout(for: dayStart))
+    configureDayPageCollectionView(page.collectionView)
+    page.configureScrollEdgeEffects()
+    return page
+  }
+
+  private func configureDayPageCollectionView(_ cv: UICollectionView) {
+    cv.dataSource = self
+    cv.delegate = self
+    cv.register(LogCell.self, forCellWithReuseIdentifier: LogCell.reuseId)
+    cv.register(DaySummaryCell.self, forCellWithReuseIdentifier: DaySummaryCell.reuseId)
+    cv.register(EmptyStateCell.self, forCellWithReuseIdentifier: EmptyStateCell.reuseId)
+    cv.register(
+      DaySectionHeaderView.self,
+      forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
+      withReuseIdentifier: DaySectionHeaderView.reuseId
+    )
+  }
+
   /// Scroll edge (“liquid glass”) effects attach to each `UIScrollView`. The day pager fills the
   /// screen and would otherwise claim top/bottom effects; hide those on the pager. Day lists use
-  /// a soft top edge; the **bottom** edge is hidden so the only bottom frost is `actionBarBlurView`
-  /// (tuning `actionBarBlurTopOutset` otherwise had almost no visible effect next to `.soft`).
+  /// a soft top edge; the **bottom** edge is hidden so the only bottom frost is `actionBarBlurView`.
   private func configureScrollEdgeEffects() {
-    for edge in [
-      dayPagingScrollView.topEdgeEffect, dayPagingScrollView.bottomEdgeEffect,
-      dayPagingScrollView.leftEdgeEffect, dayPagingScrollView.rightEdgeEffect,
-    ] {
-      edge.isHidden = true
+    if let pagerScrollView = dayPageViewController.view.subviews.compactMap({ $0 as? UIScrollView }).first {
+      for edge in [
+        pagerScrollView.topEdgeEffect, pagerScrollView.bottomEdgeEffect,
+        pagerScrollView.leftEdgeEffect, pagerScrollView.rightEdgeEffect,
+      ] {
+        edge.isHidden = true
+      }
     }
-    for cv in pageCollectionViews {
-      cv.topEdgeEffect.isHidden = false
-      cv.topEdgeEffect.style = .soft
-      cv.bottomEdgeEffect.isHidden = true
-      cv.leftEdgeEffect.isHidden = true
-      cv.rightEdgeEffect.isHidden = true
-    }
+    currentDayPage?.configureScrollEdgeEffects()
   }
 
   override func viewWillAppear(_ animated: Bool) {
@@ -447,6 +439,7 @@ final class MainViewController: UIViewController {
       guard self.viewIfLoaded?.window != nil else { return }
       self.reloadList()
       self.refreshBottomBar()
+      FeedBagWidgetConfiguration.reloadFeedingWidgetTimelines()
     }
   }
 
@@ -463,67 +456,18 @@ final class MainViewController: UIViewController {
     let bottomInset =
       Self.buttonHeight + Self.buttonBottomPadding + view.safeAreaInsets.bottom
       + Self.collectionViewBottomInsetExtra
-    for cv in pageCollectionViews {
-      cv.contentInset.top = topInset
-      cv.verticalScrollIndicatorInsets.top = topInset
-      cv.contentInset.bottom = bottomInset
-      cv.verticalScrollIndicatorInsets.bottom = bottomInset
-    }
-
-    updateHeroBackdropLayoutIfNeeded()
-
-    let w = dayPagingScrollView.bounds.width
-    guard w > 0, pagingOffsetAnimator?.isRunning != true, !isPageTurnAnimating else { return }
-    let page = max(0, min(2, Int(round(dayPagingScrollView.contentOffset.x / w))))
-    dayPagingScrollView.contentOffset = CGPoint(x: CGFloat(page) * w, y: 0)
+    currentDayPage?.applyListContentInsets(top: topInset, bottom: bottomInset)
   }
 
-  /// Hero is a plain subview in content coordinates; extends through top/bottom `contentInset`.
-  /// UIScrollView moves it with `contentOffset`; we resize when `contentSize` / insets change.
-  private func updateHeroBackdropLayoutIfNeeded() {
-    for cv in pageCollectionViews {
-      updateHeroBackdropLayout(for: cv)
-    }
-  }
-
-  private func updateHeroBackdropLayout(for cv: UICollectionView) {
-    guard let idx = pageCollectionViews.firstIndex(of: cv),
-      idx < pageHeroBackdrops.count
-    else { return }
-    let backdrop = pageHeroBackdrops[idx]
-    let top = cv.contentInset.top
-    let bottom = cv.contentInset.bottom
-    let w = cv.bounds.width
-    guard w > 0 else { return }
-    let pad = Self.heroBackdropOverscrollBleed
-    let bodyHeight = cv.contentSize.height
-    let totalHeight = bodyHeight + top + bottom
-    let minHeight = cv.bounds.height + top + bottom
-    let baseHeight = max(totalHeight, minHeight)
-    backdrop.frame = CGRect(x: 0, y: -top - pad, width: w, height: baseHeight + pad)
-    cv.sendSubviewToBack(backdrop)
-  }
-
-  private func applyPageDates(center: Date) {
+  private func allowedDayRange() -> (earliest: Date, latest: Date) {
     let cal = Calendar.current
     let range = logStore.calendarDateRange()
-    let earliest = cal.startOfDay(for: range.start)
-    let latest = cal.startOfDay(for: Date())
-    let c = cal.startOfDay(for: center)
-    let rawLeft =
-      cal.date(byAdding: .day, value: -1, to: c).map { cal.startOfDay(for: $0) }
-    let rawRight =
-      cal.date(byAdding: .day, value: 1, to: c).map { cal.startOfDay(for: $0) }
-    pageDates[0] = rawLeft.flatMap { $0 >= earliest && $0 <= latest ? $0 : nil }
-    pageDates[1] = c
-    pageDates[2] = rawRight.flatMap { $0 >= earliest && $0 <= latest ? $0 : nil }
+    return (cal.startOfDay(for: range.start), cal.startOfDay(for: Date()))
   }
 
   private func reloadAllPages() {
-    for cv in pageCollectionViews {
-      cv.reloadData()
-      cv.collectionViewLayout.invalidateLayout()
-    }
+    currentDayPage?.collectionView.reloadData()
+    currentDayPage?.collectionView.collectionViewLayout.invalidateLayout()
   }
 
   // MARK: - Data
@@ -545,50 +489,104 @@ final class MainViewController: UIViewController {
   }
 
   private func reloadList() {
-    let delta = pendingDayStepDelta
-    pendingDayStepDelta = nil
-    let w = dayPagingScrollView.bounds.width
+    guard !isDayPageTurnAnimating else { return }
     let cal = Calendar.current
+    let targetDay = cal.startOfDay(for: selectedDate)
 
-    if let d = delta, d != 0, dayPagingScrollView.window != nil, w > 0,
-      let oldCenter = cal.date(byAdding: .day, value: -d, to: selectedDate).map({
-        cal.startOfDay(for: $0)
-      })
-    {
-      pagingOffsetAnimator?.stopAnimation(true)
-      pagingOffsetAnimator = nil
-
-      applyPageDates(center: oldCenter)
-      reloadAllPages()
-      dayPagingScrollView.setContentOffset(CGPoint(x: w, y: 0), animated: false)
-      view.layoutIfNeeded()
-
-      let targetX: CGFloat = d > 0 ? w * 2 : 0
-      isPageTurnAnimating = true
-      let animator = UIViewPropertyAnimator(
-        duration: DayChangeSlideTiming.duration,
-        controlPoint1: DayChangeSlideTiming.timingControlPoint1,
-        controlPoint2: DayChangeSlideTiming.timingControlPoint2
-      ) { [weak self] in
-        self?.dayPagingScrollView.contentOffset = CGPoint(x: targetX, y: 0)
-      }
-      animator.addCompletion { [weak self] position in
-        guard let self, position == .end else { return }
-        self.isPageTurnAnimating = false
-        self.pagingOffsetAnimator = nil
-        self.applyPageDates(center: self.selectedDate)
-        self.reloadAllPages()
-        self.dayPagingScrollView.setContentOffset(CGPoint(x: w, y: 0), animated: false)
-      }
-      pagingOffsetAnimator = animator
-      animator.startAnimation()
-    } else {
-      applyPageDates(center: selectedDate)
-      reloadAllPages()
-      if w > 0, !isPageTurnAnimating {
-        dayPagingScrollView.setContentOffset(CGPoint(x: w, y: 0), animated: false)
-      }
+    if let page = currentDayPage, page.day == targetDay {
+      page.collectionView.reloadData()
+      page.collectionView.collectionViewLayout.invalidateLayout()
+      return
     }
+
+    let newPage = makeDayPageViewController(for: targetDay)
+    applyListContentInsetsToCurrentPage(newPage)
+    dayPageViewController.setViewControllers([newPage], direction: .forward, animated: false)
+  }
+
+  /// Chevron ±1 day — uses the same animated `UIPageViewController` transition as finger swipes.
+  @discardableResult
+  private func stepDay(by delta: Int) -> Bool {
+    guard delta != 0 else { return false }
+    reconcilePageTurnState()
+    guard !isDayPageTurnAnimating else { return false }
+    guard let current = currentDayPage else { return false }
+
+    let targetPage: DayPageViewController?
+    let direction: UIPageViewController.NavigationDirection
+    if delta > 0 {
+      targetPage =
+        pageViewController(dayPageViewController, viewControllerAfter: current) as? DayPageViewController
+      direction = .forward
+    } else {
+      targetPage =
+        pageViewController(dayPageViewController, viewControllerBefore: current) as? DayPageViewController
+      direction = .reverse
+    }
+    guard let targetPage else { return false }
+
+    applyListContentInsetsToCurrentPage(targetPage)
+    targetPage.loadViewIfNeeded()
+
+    guard dayPageViewController.view.window != nil else {
+      dayPageViewController.setViewControllers([targetPage], direction: direction, animated: false)
+      selectedDate = targetPage.day
+      return true
+    }
+
+    let range = allowedDayRange()
+    isDayPageTurnAnimating = true
+    pendingSelectedDateAfterPageTurn = targetPage.day
+    dayNavigatorView.setChevronsEnabled(false)
+    dayNavigatorView.animateOneDayStep(
+      by: delta,
+      from: selectedDate,
+      earliestDay: range.earliest,
+      latestDay: range.latest
+    )
+    dayPageViewController.setViewControllers([targetPage], direction: direction, animated: true)
+    return true
+  }
+
+  /// Recovers when a page turn finished visually but delegate state was not committed.
+  private func reconcilePageTurnState() {
+    guard isDayPageTurnAnimating else { return }
+    guard let page = currentDayPage,
+      let pending = pendingSelectedDateAfterPageTurn,
+      page.day == pending
+    else { return }
+    commitPageTurn(selectedDate: pending)
+  }
+
+  private func commitPageTurn(selectedDate day: Date) {
+    isDayPageTurnAnimating = false
+    pendingSelectedDateAfterPageTurn = nil
+    dayNavigatorView.setChevronsEnabled(true)
+    guard day != selectedDate else { return }
+    dayNavigatorView.noteDayChangedByUserSwipe()
+    selectedDate = day
+  }
+
+  private func abortPageTurn() {
+    isDayPageTurnAnimating = false
+    pendingSelectedDateAfterPageTurn = nil
+    dayNavigatorView.setChevronsEnabled(true)
+    let range = allowedDayRange()
+    dayNavigatorView.resync(
+      selectedDate: selectedDate,
+      earliestDay: range.earliest,
+      latestDay: range.latest
+    )
+  }
+
+  private func applyListContentInsetsToCurrentPage(_ page: DayPageViewController) {
+    let topInset =
+      view.safeAreaInsets.top + Self.dayNavigatorTopOffset + Self.dayNavigatorHeight
+      + Self.dayNavigatorListGap
+    let bottomInset =
+      Self.buttonHeight + Self.buttonBottomPadding + view.safeAreaInsets.bottom
+      + Self.collectionViewBottomInsetExtra
+    page.applyListContentInsets(top: topInset, bottom: bottomInset)
   }
 
   // MARK: - Helpers
@@ -602,9 +600,21 @@ final class MainViewController: UIViewController {
     return f.string(from: day)
   }
 
-  private func logs(forPageIndex pageIndex: Int) -> [BabyLog] {
-    guard let d = pageDates[pageIndex] else { return [] }
-    return logStore.logs(for: d)
+  private func dayPageViewController(containing collectionView: UICollectionView) -> DayPageViewController? {
+    var responder: UIResponder? = collectionView
+    while let current = responder {
+      if let page = current as? DayPageViewController { return page }
+      responder = current.next
+    }
+    return nil
+  }
+
+  private func day(for collectionView: UICollectionView) -> Date {
+    dayPageViewController(containing: collectionView)?.day ?? selectedDate
+  }
+
+  private func logs(for day: Date) -> [BabyLog] {
+    logStore.logs(for: day)
   }
 
   private func showsInProgressFeedRow(for day: Date?) -> Bool {
@@ -625,7 +635,7 @@ final class MainViewController: UIViewController {
     logs.filter { !isMorningHour($0.startDate) }
   }
 
-  private func inProgressSessionIsMorning(forPageIndex pageIndex: Int) -> Bool {
+  private func inProgressSessionIsMorning() -> Bool {
     guard let state = LiveActivityManager.shared.activeSessionContentStateIfActive() else {
       return false
     }
@@ -640,18 +650,18 @@ final class MainViewController: UIViewController {
   }
 
   /// Section 0 is always the dashboard when the day has data; following sections are afternoon & evening (later in the day) then morning.
-  private func dayListSections(forPageIndex pageIndex: Int) -> [DayListSectionKind] {
-    let pageLogs = logs(forPageIndex: pageIndex)
-    let inProgress = showsInProgressFeedRow(for: pageDates[pageIndex])
+  private func dayListSections(for day: Date) -> [DayListSectionKind] {
+    let pageLogs = logs(for: day)
+    let inProgress = showsInProgressFeedRow(for: day)
     if pageLogs.isEmpty, !inProgress { return [.empty] }
 
     let morning = logsInMorning(pageLogs)
     let afternoon = logsInAfternoon(pageLogs)
-    let ipMorning = inProgress && inProgressSessionIsMorning(forPageIndex: pageIndex)
-    let ipAfternoon = inProgress && !inProgressSessionIsMorning(forPageIndex: pageIndex)
+    let ipMorning = inProgress && inProgressSessionIsMorning()
+    let ipAfternoon = inProgress && !inProgressSessionIsMorning()
 
     let showMorning = !morning.isEmpty || ipMorning
-    let isTodayPage = pageDates[pageIndex].map { Calendar.current.isDateInToday($0) } ?? false
+    let isTodayPage = Calendar.current.isDateInToday(day)
     let suppressAfternoonUntilNoon =
       isTodayPage && isMorningHour(Date()) && afternoon.isEmpty && !ipAfternoon
     let showAfternoon = (!afternoon.isEmpty || ipAfternoon) && !suppressAfternoonUntilNoon
@@ -662,17 +672,11 @@ final class MainViewController: UIViewController {
     return out
   }
 
-  private func shouldShowDayLogHeader(forPageIndex pageIndex: Int) -> Bool {
-    !logs(forPageIndex: pageIndex).isEmpty
-      || showsInProgressFeedRow(for: pageDates[pageIndex])
+  private func shouldShowDayLogHeader(for day: Date) -> Bool {
+    !logs(for: day).isEmpty || showsInProgressFeedRow(for: day)
   }
 
-  private func emptyStateSubtitle(for day: Date?, pageIndex: Int) -> String {
-    guard let day else {
-      return pageIndex == 0
-        ? "Nothing logged before the first day in your history."
-        : "Nothing logged after today."
-    }
+  private func emptyStateSubtitle(for day: Date) -> String {
     let cal = Calendar.current
     let dayPhrase: String
     if cal.isDateInToday(day) {
@@ -698,6 +702,10 @@ final class MainViewController: UIViewController {
     sheet.addAction(
       UIAlertAction(title: "Quick add feeding…", style: .default) { [weak self] _ in
         self?.presentQuickAddFeeding()
+      })
+    sheet.addAction(
+      UIAlertAction(title: "Quick add bottle…", style: .default) { [weak self] _ in
+        self?.presentQuickAddBottle()
       })
     sheet.addAction(
       UIAlertAction(title: "Log diaper", style: .default) { [weak self] _ in
@@ -799,18 +807,62 @@ final class MainViewController: UIViewController {
     present(nav, animated: true)
   }
 
-  private func presentFeeding(startingSide: BreastSide?) {
-    let vc: FeedingDetailViewController
-    if let activeState = LiveActivityManager.shared.activeSessionContentStateIfActive() {
-      vc = FeedingDetailViewController(restoredFrom: activeState)
-    } else {
-      vc = FeedingDetailViewController(initialSide: startingSide)
+  private func presentQuickAddBottle() {
+    if LiveActivityManager.shared.activeSessionContentStateIfActive() != nil {
+      let alert = UIAlertController(
+        title: "Feeding in progress",
+        message:
+          "End or continue your current feeding before adding a past session.",
+        preferredStyle: .alert)
+      alert.addAction(UIAlertAction(title: "OK", style: .default))
+      present(alert, animated: true)
+      return
     }
-    vc.delegate = self
-    let nav = UINavigationController(rootViewController: vc)
+    let bottle = BottleFeedingEntryViewController()
+    bottle.onSave = { [weak self] log in
+      guard let self else { return }
+      self.logStore.add(log)
+      Task { @MainActor in
+        await LiveActivityManager.shared.refreshIdleIfNeeded()
+      }
+      self.dismiss(animated: true)
+    }
+    let nav = UINavigationController(rootViewController: bottle)
     nav.modalPresentationStyle = .pageSheet
     if let sheet = nav.sheetPresentationController {
-      sheet.detents = [.medium()]
+      sheet.detents = [.medium(), .large()]
+      sheet.prefersGrabberVisible = true
+    }
+    present(nav, animated: true)
+  }
+
+  private func presentFeeding(startingSide: BreastSide?) {
+    let activeState = LiveActivityManager.shared.activeSessionContentStateIfActive()
+    let breastVC: FeedingDetailViewController
+    if let activeState {
+      breastVC = FeedingDetailViewController(restoredFrom: activeState)
+    } else {
+      breastVC = FeedingDetailViewController(initialSide: startingSide)
+    }
+    let bottleVC = BottleFeedingEntryViewController()
+    bottleVC.onSave = { [weak self] log in
+      guard let self else { return }
+      self.logStore.add(log)
+      Task { @MainActor in
+        await LiveActivityManager.shared.refreshIdleIfNeeded()
+      }
+      self.dismiss(animated: true)
+    }
+    let shell = FeedingEntryContainerViewController(
+      breast: breastVC,
+      bottle: bottleVC,
+      preferBreastPageFirst: activeState != nil)
+    shell.breastDelegate = self
+
+    let nav = UINavigationController(rootViewController: shell)
+    nav.modalPresentationStyle = .pageSheet
+    if let sheet = nav.sheetPresentationController {
+      sheet.detents = [.medium(), .large()]
       sheet.prefersGrabberVisible = true
       sheet.prefersEdgeAttachedInCompactHeight = true
     }
@@ -827,12 +879,30 @@ final class MainViewController: UIViewController {
       defer { self.feedingDeepLinkPresentationInFlight = false }
       await LiveActivityManager.shared.refreshIdleIfNeeded()
       if let presented = self.presentedViewController as? UINavigationController,
-         presented.viewControllers.first is FeedingDetailViewController {
+        presented.viewControllers.first is FeedingEntryContainerViewController
+      {
         return
       }
       guard LiveActivityManager.shared.activeSessionContentStateIfActive() != nil else { return }
       guard self.presentedViewController == nil else { return }
       self.presentFeeding(startingSide: nil)
+    }
+  }
+
+  /// Called when the user taps the home widget "B" quick-add button (`feedbag://add-bottle`).
+  func presentAddBottleFromWidgetDeepLink() {
+    Task { @MainActor in
+      // Don't stomp an in-progress feeding flow already on screen.
+      if let presented = self.presentedViewController as? UINavigationController,
+        presented.viewControllers.first is BottleFeedingEntryViewController
+          || presented.viewControllers.first is FeedingEntryContainerViewController
+      {
+        return
+      }
+      if self.presentedViewController != nil {
+        self.dismiss(animated: false)
+      }
+      self.presentQuickAddBottle()
     }
   }
 
@@ -884,7 +954,7 @@ final class MainViewController: UIViewController {
     let nav = UINavigationController(rootViewController: content)
     nav.modalPresentationStyle = .pageSheet
     if let sheet = nav.sheetPresentationController {
-      sheet.detents = [.medium()]
+      sheet.detents = [.medium(), .large()]
       sheet.prefersGrabberVisible = true
       sheet.prefersEdgeAttachedInCompactHeight = true
     }
@@ -896,10 +966,9 @@ final class MainViewController: UIViewController {
     let cal = Calendar.current
     let newDay = cal.startOfDay(for: date)
     let oldDay = cal.startOfDay(for: selectedDate)
-    if let days = cal.dateComponents([.day], from: oldDay, to: newDay).day, days != 0 {
-      pendingDayStepDelta = abs(days) == 1 ? (days > 0 ? 1 : -1) : nil
-    } else {
-      pendingDayStepDelta = nil
+    if let days = cal.dateComponents([.day], from: oldDay, to: newDay).day, abs(days) == 1 {
+      stepDay(by: days > 0 ? 1 : -1)
+      return
     }
     selectedDate = newDay
   }
@@ -918,7 +987,7 @@ final class MainViewController: UIViewController {
 
 // MARK: - Scrolling hero gradient (subview in `UICollectionView` content coords)
 
-private final class ScrollingHeroBackdropView: UIView {
+final class ScrollingHeroBackdropView: UIView {
 
   private static let heroGradientHeight: CGFloat = 380
 
@@ -936,6 +1005,14 @@ private final class ScrollingHeroBackdropView: UIView {
     addSubview(lowerFill)
     addSubview(gradient)
     refreshLowerFillColor()
+    registerForTraitChanges([UITraitUserInterfaceStyle.self]) {
+      (traitEnvironment: ScrollingHeroBackdropView, previousTraitCollection: UITraitCollection) in
+      if traitEnvironment.traitCollection.hasDifferentColorAppearance(
+        comparedTo: previousTraitCollection)
+      {
+        traitEnvironment.refreshLowerFillColor()
+      }
+    }
   }
 
   required init?(coder: NSCoder) {
@@ -949,13 +1026,6 @@ private final class ScrollingHeroBackdropView: UIView {
     let heroH = min(Self.heroGradientHeight, h)
     gradient.frame = CGRect(x: 0, y: 0, width: w, height: heroH)
     lowerFill.frame = CGRect(x: 0, y: heroH, width: w, height: max(0, h - heroH))
-  }
-
-  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-    super.traitCollectionDidChange(previousTraitCollection)
-    if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-      refreshLowerFillColor()
-    }
   }
 
   private func refreshLowerFillColor() {
@@ -981,6 +1051,17 @@ private final class SubtleGreenGradientBackgroundView: UIView {
     gradientLayer.startPoint = CGPoint(x: 0.5, y: 0)
     gradientLayer.endPoint = CGPoint(x: 0.5, y: 1)
     refreshGradient()
+    registerForTraitChanges([UITraitUserInterfaceStyle.self]) {
+      (
+        traitEnvironment: SubtleGreenGradientBackgroundView,
+        previousTraitCollection: UITraitCollection
+      ) in
+      if traitEnvironment.traitCollection.hasDifferentColorAppearance(
+        comparedTo: previousTraitCollection)
+      {
+        traitEnvironment.refreshGradient()
+      }
+    }
   }
 
   required init?(coder: NSCoder) {
@@ -1005,13 +1086,6 @@ private final class SubtleGreenGradientBackgroundView: UIView {
 
   func redrawFromSettings() {
     refreshGradient()
-  }
-
-  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-    super.traitCollectionDidChange(previousTraitCollection)
-    if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-      refreshGradient()
-    }
   }
 }
 
@@ -1090,7 +1164,7 @@ private final class DayJumpSheetViewController: UIViewController, UICalendarView
   func calendarView(
     _ calendarView: UICalendarView, decorationFor dateComponents: DateComponents
   ) -> UICalendarView.Decoration? {
-    let cal = calendarView.calendar ?? .current
+    let cal = calendarView.calendar
     guard let date = cal.date(from: dateComponents) else { return nil }
     let dayStart = cal.startOfDay(for: date)
     guard loggedDayStarts.contains(dayStart) else { return nil }
@@ -1100,7 +1174,7 @@ private final class DayJumpSheetViewController: UIViewController, UICalendarView
   func dateSelection(
     _ selection: UICalendarSelectionSingleDate, didSelectDate dateComponents: DateComponents?
   ) {
-    let cal = calendarView.calendar ?? .current
+    let cal = calendarView.calendar
     guard acceptsPickerCommits, let dateComponents,
       let date = cal.date(from: dateComponents)
     else { return }
@@ -1134,16 +1208,16 @@ extension MainViewController: FeedingDetailViewControllerDelegate {
 
 extension MainViewController: UICollectionViewDataSource {
   func numberOfSections(in collectionView: UICollectionView) -> Int {
-    dayListSections(forPageIndex: collectionView.tag).count
+    dayListSections(for: day(for: collectionView)).count
   }
 
   func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int)
     -> Int
   {
-    let pageIndex = collectionView.tag
-    let pageLogs = logs(forPageIndex: pageIndex)
-    let inProgress = showsInProgressFeedRow(for: pageDates[pageIndex])
-    let kinds = dayListSections(forPageIndex: pageIndex)
+    let pageDay = day(for: collectionView)
+    let pageLogs = logs(for: pageDay)
+    let inProgress = showsInProgressFeedRow(for: pageDay)
+    let kinds = dayListSections(for: pageDay)
     guard section < kinds.count else { return 0 }
     switch kinds[section] {
     case .empty:
@@ -1152,13 +1226,11 @@ extension MainViewController: UICollectionViewDataSource {
       return 1
     case .morningLogs:
       let morning = logsInMorning(pageLogs)
-      let ip =
-        inProgress && inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && inProgressSessionIsMorning()
       return morning.count + (ip ? 1 : 0)
     case .afternoonLogs:
       let afternoon = logsInAfternoon(pageLogs)
-      let ip =
-        inProgress && !inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && !inProgressSessionIsMorning()
       return afternoon.count + (ip ? 1 : 0)
     }
   }
@@ -1166,10 +1238,10 @@ extension MainViewController: UICollectionViewDataSource {
   func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath)
     -> UICollectionViewCell
   {
-    let pageIndex = collectionView.tag
-    let pageLogs = logs(forPageIndex: pageIndex)
-    let inProgress = showsInProgressFeedRow(for: pageDates[pageIndex])
-    let kinds = dayListSections(forPageIndex: pageIndex)
+    let pageDay = day(for: collectionView)
+    let pageLogs = logs(for: pageDay)
+    let inProgress = showsInProgressFeedRow(for: pageDay)
+    let kinds = dayListSections(for: pageDay)
     guard indexPath.section < kinds.count else {
       assertionFailure("Unexpected section")
       return collectionView.dequeueReusableCell(withReuseIdentifier: LogCell.reuseId, for: indexPath)
@@ -1184,7 +1256,7 @@ extension MainViewController: UICollectionViewDataSource {
       cell.configure(
         icon: UIImage(systemName: "tray"),
         title: "No logs yet",
-        subtitle: emptyStateSubtitle(for: pageDates[pageIndex], pageIndex: pageIndex)
+        subtitle: emptyStateSubtitle(for: pageDay)
       )
       return cell
 
@@ -1197,8 +1269,7 @@ extension MainViewController: UICollectionViewDataSource {
 
     case .morningLogs:
       let morning = logsInMorning(pageLogs)
-      let ip =
-        inProgress && inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && inProgressSessionIsMorning()
       return logCell(
         collectionView: collectionView,
         indexPath: indexPath,
@@ -1208,8 +1279,7 @@ extension MainViewController: UICollectionViewDataSource {
 
     case .afternoonLogs:
       let afternoon = logsInAfternoon(pageLogs)
-      let ip =
-        inProgress && !inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && !inProgressSessionIsMorning()
       return logCell(
         collectionView: collectionView,
         indexPath: indexPath,
@@ -1233,11 +1303,14 @@ extension MainViewController: UICollectionViewDataSource {
     {
       cell.configureInProgressFeed(
         sessionStart: state.feedingStartTime, currentSide: state.currentSide,
-        startingSide: state.startingSide)
+        startingSide: state.startingSide, style: UserSettings.logListStyle)
       return cell
     }
     let logIndex = indexPath.item - (inProgressFirst ? 1 : 0)
-    cell.configure(log: bucket[logIndex], showNotePreview: true)
+    cell.configure(
+      log: bucket[logIndex],
+      showNotePreview: UserSettings.logListStyle != .compact,
+      style: UserSettings.logListStyle)
     return cell
   }
 
@@ -1245,11 +1318,10 @@ extension MainViewController: UICollectionViewDataSource {
     _ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String,
     at indexPath: IndexPath
   ) -> UICollectionReusableView {
-    let pageIndex = collectionView.tag
-    let pageLogs = logs(forPageIndex: pageIndex)
-    let inProgress = showsInProgressFeedRow(for: pageDates[pageIndex])
-    let day = pageDates[pageIndex] ?? selectedDate
-    let kinds = dayListSections(forPageIndex: pageIndex)
+    let pageDay = day(for: collectionView)
+    let pageLogs = logs(for: pageDay)
+    let inProgress = showsInProgressFeedRow(for: pageDay)
+    let kinds = dayListSections(for: pageDay)
     guard indexPath.section < kinds.count else {
       assertionFailure("Unexpected section")
       return collectionView.dequeueReusableSupplementaryView(
@@ -1271,19 +1343,17 @@ extension MainViewController: UICollectionViewDataSource {
       header.configure(title: "", count: nil)
     case .dashboard:
       header.configure(
-        title: sectionTitle(for: day),
+        title: sectionTitle(for: pageDay),
         count: pageLogs.count + (inProgress ? 1 : 0)
       )
     case .morningLogs:
       let morning = logsInMorning(pageLogs)
-      let ip =
-        inProgress && inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && inProgressSessionIsMorning()
       let n = morning.count + (ip ? 1 : 0)
       header.configure(title: "Morning", count: n)
     case .afternoonLogs:
       let afternoon = logsInAfternoon(pageLogs)
-      let ip =
-        inProgress && !inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && !inProgressSessionIsMorning()
       let n = afternoon.count + (ip ? 1 : 0)
       header.configure(title: "Afternoon & evening", count: n)
     }
@@ -1295,30 +1365,32 @@ extension MainViewController: UICollectionViewDataSource {
 
 extension MainViewController: UICollectionViewDelegate {
   func scrollViewDidScroll(_ scrollView: UIScrollView) {
-    guard let cv = scrollView as? UICollectionView else { return }
-    updateHeroBackdropLayout(for: cv)
+    guard let cv = scrollView as? UICollectionView,
+      let page = dayPageViewController(containing: cv)
+    else { return }
+    page.updateHeroBackdropLayout()
   }
 
   func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
     collectionView.deselectItem(at: indexPath, animated: true)
-    let pageIndex = collectionView.tag
-    let pageLogs = logs(forPageIndex: pageIndex)
-    let inProgress = showsInProgressFeedRow(for: pageDates[pageIndex])
-    let kinds = dayListSections(forPageIndex: pageIndex)
+    let pageDay = day(for: collectionView)
+    let pageLogs = logs(for: pageDay)
+    let inProgress = showsInProgressFeedRow(for: pageDay)
+    let kinds = dayListSections(for: pageDay)
     guard indexPath.section < kinds.count else { return }
 
     switch kinds[indexPath.section] {
     case .empty:
       return
     case .dashboard:
-      guard let day = pageDates[pageIndex] else { return }
-      let vc = DashboardViewController(day: day)
-      navigationController?.pushViewController(vc, animated: true)
+      let vc = DashboardViewController(day: pageDay)
+      let nav = UINavigationController(rootViewController: vc)
+      nav.modalPresentationStyle = .pageSheet
+      present(nav, animated: true)
       AppHaptics.light()
     case .morningLogs:
       let morning = logsInMorning(pageLogs)
-      let ip =
-        inProgress && inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && inProgressSessionIsMorning()
       guard !morning.isEmpty || ip else { return }
       if ip, indexPath.item == 0 {
         presentFeeding(startingSide: nil)
@@ -1330,8 +1402,7 @@ extension MainViewController: UICollectionViewDelegate {
       AppHaptics.light()
     case .afternoonLogs:
       let afternoon = logsInAfternoon(pageLogs)
-      let ip =
-        inProgress && !inProgressSessionIsMorning(forPageIndex: pageIndex)
+      let ip = inProgress && !inProgressSessionIsMorning()
       guard !afternoon.isEmpty || ip else { return }
       if ip, indexPath.item == 0 {
         presentFeeding(startingSide: nil)
@@ -1342,6 +1413,64 @@ extension MainViewController: UICollectionViewDelegate {
       openDetail(for: afternoon[logIndex])
       AppHaptics.light()
     }
+  }
+}
+
+// MARK: - UIPageViewControllerDataSource / Delegate
+
+extension MainViewController: UIPageViewControllerDataSource, UIPageViewControllerDelegate {
+  func pageViewController(
+    _ pageViewController: UIPageViewController,
+    viewControllerBefore viewController: UIViewController
+  ) -> UIViewController? {
+    guard let page = viewController as? DayPageViewController else { return nil }
+    let cal = Calendar.current
+    guard let raw = cal.date(byAdding: .day, value: -1, to: page.day) else { return nil }
+    let prev = cal.startOfDay(for: raw)
+    let range = allowedDayRange()
+    guard prev >= range.earliest else { return nil }
+    return makeDayPageViewController(for: prev)
+  }
+
+  func pageViewController(
+    _ pageViewController: UIPageViewController,
+    viewControllerAfter viewController: UIViewController
+  ) -> UIViewController? {
+    guard let page = viewController as? DayPageViewController else { return nil }
+    let cal = Calendar.current
+    guard let raw = cal.date(byAdding: .day, value: 1, to: page.day) else { return nil }
+    let next = cal.startOfDay(for: raw)
+    let range = allowedDayRange()
+    guard next <= range.latest else { return nil }
+    return makeDayPageViewController(for: next)
+  }
+
+  func pageViewController(
+    _ pageViewController: UIPageViewController,
+    didFinishAnimating finished: Bool,
+    previousViewControllers: [UIViewController],
+    transitionCompleted completed: Bool
+  ) {
+    guard completed,
+      let page = pageViewController.viewControllers?.first as? DayPageViewController
+    else {
+      abortPageTurn()
+      return
+    }
+    applyListContentInsetsToCurrentPage(page)
+    configureScrollEdgeEffects()
+
+    if pendingSelectedDateAfterPageTurn != nil {
+      commitPageTurn(selectedDate: page.day)
+      return
+    }
+
+    isDayPageTurnAnimating = false
+    dayNavigatorView.setChevronsEnabled(true)
+    guard page.day != selectedDate else { return }
+    dayNavigatorView.noteDayChangedByUserSwipe()
+    selectedDate = page.day
+    AppHaptics.superLight()
   }
 }
 

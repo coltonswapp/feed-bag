@@ -557,7 +557,7 @@ extension AddTimeToSessionViewController: UICollectionViewDataSource, UICollecti
             ofKind: kind, withReuseIdentifier: "footer", for: indexPath)
         if let cell = footer as? UICollectionViewListCell,
            let section = Section(rawValue: indexPath.section) {
-            var content = UIListContentConfiguration.groupedFooter()
+            var content = UIListContentConfiguration.footer()
             content.text = footerText(for: section)
             cell.contentConfiguration = content
         }

@@ -11,6 +11,17 @@ public enum FeedBagWidgetConfiguration {
     public static let feedingWidgetKind = "FeedBagFeedingWidget"
 
     public static func reloadFeedingWidgetTimelines() {
-        WidgetCenter.shared.reloadTimelines(ofKind: feedingWidgetKind)
+        let kind = feedingWidgetKind
+        let blast: () -> Void = {
+            WidgetCenter.shared.reloadAllTimelines()
+            WidgetCenter.shared.reloadTimelines(ofKind: kind)
+        }
+        if Thread.isMainThread {
+            blast()
+        } else {
+            DispatchQueue.main.async(execute: blast)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: blast)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.65, execute: blast)
     }
 }

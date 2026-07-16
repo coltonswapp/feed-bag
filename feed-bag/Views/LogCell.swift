@@ -5,17 +5,21 @@
 
 import UIKit
 
-final class LogCell: UICollectionViewCell {
+final class LogCell: UICollectionViewListCell {
     static let reuseId = "LogCell"
 
-    private let cardView: UIView = {
-        let v = UIView()
-        v.translatesAutoresizingMaskIntoConstraints = false
-        v.backgroundColor = .secondarySystemGroupedBackground
-        v.layer.cornerRadius = 12
-        v.clipsToBounds = true
-        return v
-    }()
+    static func preferredRowHeight(for style: LogListStyle) -> CGFloat {
+        switch style {
+        case .grouped: return 60
+        case .cards: return 64
+        case .compact: return 48
+        }
+    }
+
+    private static let cardCornerRadius: CGFloat = 12
+
+    private var listStyle: LogListStyle = .grouped
+    private var isInProgressFeed = false
 
     private let noteBar: UIView = {
         let v = UIView()
@@ -48,11 +52,11 @@ final class LogCell: UICollectionViewCell {
         l.translatesAutoresizingMaskIntoConstraints = false
         l.font = .systemFont(ofSize: 16, weight: .bold)
         l.textColor = .label
-        l.numberOfLines = 2
+        l.numberOfLines = 1
+        l.lineBreakMode = .byTruncatingTail
         return l
     }()
 
-    /// Which side the session started on (feeding rows only); inline on the time row so row height matches other logs.
     private let feedingStartLabel: UILabel = {
         let l = UILabel()
         l.translatesAutoresizingMaskIntoConstraints = false
@@ -82,7 +86,6 @@ final class LogCell: UICollectionViewCell {
         return l
     }()
 
-    /// Separator when both duration and starting-side text appear on the time row.
     private let bulletBetweenDurationAndStart: UILabel = {
         let l = UILabel()
         l.translatesAutoresizingMaskIntoConstraints = false
@@ -101,7 +104,6 @@ final class LogCell: UICollectionViewCell {
         return v
     }()
 
-    /// Timestamp · duration · starting side (feeding) on one line — keeps row height uniform vs other log types.
     private lazy var timeDurationRowStack: UIStackView = {
         let s = UIStackView(
             arrangedSubviews: [
@@ -134,57 +136,119 @@ final class LogCell: UICollectionViewCell {
         return s
     }()
 
-    private var mainRowLeadingToCard: NSLayoutConstraint!
+    private var rowHeightConstraint: NSLayoutConstraint!
+    private var mainRowLeadingConstraint: NSLayoutConstraint!
+    private var iconSideConstraint: NSLayoutConstraint!
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        contentConfiguration = nil
         backgroundColor = .clear
-        contentView.backgroundColor = .clear
+        preservesSuperviewLayoutMargins = false
+        contentView.preservesSuperviewLayoutMargins = false
+        contentView.directionalLayoutMargins = .zero
+        directionalLayoutMargins = .zero
 
-        contentView.addSubview(cardView)
-        cardView.addSubview(noteBar)
-        cardView.addSubview(mainRowStack)
+        contentView.addSubview(noteBar)
+        contentView.addSubview(mainRowStack)
 
-        mainRowLeadingToCard = mainRowStack.leadingAnchor.constraint(
-            equalTo: cardView.leadingAnchor, constant: 12)
+        rowHeightConstraint = contentView.heightAnchor.constraint(
+            equalToConstant: Self.preferredRowHeight(for: .grouped))
+        mainRowLeadingConstraint = mainRowStack.leadingAnchor.constraint(
+            equalTo: contentView.leadingAnchor, constant: 16)
+        iconSideConstraint = typeIconView.widthAnchor.constraint(equalToConstant: 40)
 
         NSLayoutConstraint.activate([
-            cardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            cardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            cardView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            cardView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            rowHeightConstraint,
 
-            noteBar.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 10),
+            noteBar.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             noteBar.widthAnchor.constraint(equalToConstant: 3),
-            noteBar.topAnchor.constraint(equalTo: cardView.topAnchor, constant: 10),
-            noteBar.bottomAnchor.constraint(equalTo: cardView.bottomAnchor, constant: -10),
+            noteBar.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
+            noteBar.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
 
-            mainRowLeadingToCard,
-            mainRowStack.centerYAnchor.constraint(equalTo: cardView.centerYAnchor),
-            mainRowStack.topAnchor.constraint(greaterThanOrEqualTo: cardView.topAnchor, constant: 10),
-            mainRowStack.bottomAnchor.constraint(
-                lessThanOrEqualTo: cardView.bottomAnchor, constant: -10),
-            mainRowStack.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -16),
+            mainRowLeadingConstraint,
+            mainRowStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            mainRowStack.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
 
-            typeIconView.widthAnchor.constraint(equalToConstant: 40),
-            typeIconView.heightAnchor.constraint(equalToConstant: 40),
+            iconSideConstraint,
+            typeIconView.heightAnchor.constraint(equalTo: typeIconView.widthAnchor),
         ])
 
         textColumnStack.setContentHuggingPriority(.defaultLow, for: .horizontal)
         titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         durationLabel.setContentHuggingPriority(.required, for: .horizontal)
+
+        applyStyle(.grouped)
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        super.updateConfiguration(using: state)
+        var bg: UIBackgroundConfiguration
+        switch listStyle {
+        case .grouped, .compact:
+            if #available(iOS 18.0, *) {
+                bg = UIBackgroundConfiguration.listCell()
+            } else {
+                bg = UIBackgroundConfiguration.listGroupedCell()
+            }
+            bg.backgroundColor =
+                isInProgressFeed
+                ? UIColor.tintColor.withAlphaComponent(0.3)
+                : .secondarySystemGroupedBackground
+        case .cards:
+            bg = UIBackgroundConfiguration.listPlainCell()
+            bg.backgroundColor =
+                isInProgressFeed
+                ? UIColor.tintColor.withAlphaComponent(0.3)
+                : .secondarySystemGroupedBackground
+            bg.cornerRadius = Self.cardCornerRadius
+        }
+        backgroundConfiguration = bg.updated(for: state)
+    }
+
+    /// Updates style-dependent metrics only — never recreates constraints (stable on reuse).
+    private func applyStyle(_ style: LogListStyle) {
+        rowHeightConstraint.constant = Self.preferredRowHeight(for: style)
+        guard listStyle != style else { return }
+        listStyle = style
+
+        switch style {
+        case .grouped:
+            mainRowLeadingConstraint.constant = 16
+            iconSideConstraint.constant = 40
+            typeIconView.isHidden = false
+            mainRowStack.spacing = 6
+            titleLabel.font = .systemFont(ofSize: 16, weight: .bold)
+        case .cards:
+            mainRowLeadingConstraint.constant = 12
+            iconSideConstraint.constant = 40
+            typeIconView.isHidden = false
+            mainRowStack.spacing = 6
+            titleLabel.font = .systemFont(ofSize: 16, weight: .bold)
+        case .compact:
+            mainRowLeadingConstraint.constant = 16
+            iconSideConstraint.constant = 0
+            typeIconView.isHidden = true
+            mainRowStack.spacing = 0
+            titleLabel.font = .preferredFont(forTextStyle: .subheadline).withWeight(.semibold)
+        }
+    }
+
     func configureInProgressFeed(
-        sessionStart: Date, currentSide: BreastSide, startingSide: BreastSide
+        sessionStart: Date, currentSide: BreastSide, startingSide: BreastSide,
+        style: LogListStyle
     ) {
+        applyStyle(style)
+        isInProgressFeed = true
         noteBar.isHidden = true
-        mainRowLeadingToCard.constant = 12
-        typeIconView.image = Self.icon(for: .feeding)
+        mainRowLeadingConstraint.constant = style == .cards ? 12 : 16
+        typeIconView.isHidden = style == .compact
+        typeIconView.image = UIImage(named: "milk-icon")
+
         if startingSide == currentSide {
             feedingStartLabel.text = nil
             feedingStartLabel.isHidden = true
@@ -200,25 +264,29 @@ final class LogCell: UICollectionViewCell {
         durationLabel.text = "In progress · \(currentSide == .left ? "Left" : "Right")"
         durationLabel.textColor = .tintColor
         durationLabel.isHidden = false
-        let showStartingSide = startingSide != currentSide
-        bulletBetweenDurationAndStart.isHidden = !(showStartingSide)
+        bulletBetweenDurationAndStart.isHidden = startingSide == currentSide
         timeDurationBulletLabel.isHidden = false
-        cardView.backgroundColor = UIColor.tintColor.withAlphaComponent(0.3)
+        setNeedsUpdateConfiguration()
     }
 
-    func configure(log: BabyLog, showNotePreview: Bool) {
-        cardView.backgroundColor = .secondarySystemGroupedBackground
+    func configure(log: BabyLog, showNotePreview: Bool, style: LogListStyle) {
+        applyStyle(style)
+        isInProgressFeed = false
+
         let formatter = DateFormatter()
         formatter.dateFormat = "h:mm a"
         timeLabel.text = formatter.string(from: log.startDate)
 
         let hasNote = log.notes.map { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? false
-        noteBar.isHidden = !hasNote
-        mainRowLeadingToCard.constant = hasNote ? 18 : 12
+        noteBar.isHidden = !hasNote || style == .compact
 
-        typeIconView.image = Self.icon(for: log.type)
+        let baseLeading: CGFloat = style == .cards ? 12 : 16
+        mainRowLeadingConstraint.constant = (style == .cards && hasNote) ? baseLeading + 6 : baseLeading
 
-        if hasNote, showNotePreview, let note = log.notes {
+        typeIconView.image = Self.icon(for: log)
+
+        let effectiveShowNote = showNotePreview && style != .compact
+        if hasNote, effectiveShowNote, let note = log.notes {
             titleLabel.text = String(note.prefix(120))
         } else if log.type == .diaper {
             titleLabel.text = "Diaper"
@@ -226,23 +294,25 @@ final class LogCell: UICollectionViewCell {
             titleLabel.text = log.displayTitle
         }
 
-        if log.type == .feeding, let started = log.feedingDetail?.startingSide {
+        configureDurationLabels(for: log)
+        setNeedsUpdateConfiguration()
+    }
+
+    private func configureDurationLabels(for log: BabyLog) {
+        if log.feedingDetail?.sessionKind == .bottle {
+            feedingStartLabel.text = nil
+            feedingStartLabel.isHidden = true
+            applyTrailingText(
+                log.formattedBottleVolume(displayUnit: UserSettings.bottleVolumeDisplayUnit)
+                    ?? log.diaperListTrailingText)
+        } else if log.type == .feeding, let started = log.feedingDetail?.startingSide {
             feedingStartLabel.text = started.feedListStartingPhrase
             feedingStartLabel.isHidden = false
+            applyTrailingText(log.formattedDuration ?? log.diaperListTrailingText)
         } else {
             feedingStartLabel.text = nil
             feedingStartLabel.isHidden = true
-        }
-
-        if let duration = log.formattedDuration {
-            durationLabel.text = duration
-            durationLabel.isHidden = false
-        } else if let diaperText = log.diaperListTrailingText {
-            durationLabel.text = diaperText
-            durationLabel.isHidden = false
-        } else {
-            durationLabel.text = nil
-            durationLabel.isHidden = true
+            applyTrailingText(log.formattedDuration ?? log.diaperListTrailingText)
         }
 
         let hasDuration = !durationLabel.isHidden
@@ -251,8 +321,20 @@ final class LogCell: UICollectionViewCell {
         bulletBetweenDurationAndStart.isHidden = !(hasDuration && hasFeedingStart)
     }
 
+    private func applyTrailingText(_ text: String?) {
+        if let text {
+            durationLabel.text = text
+            durationLabel.textColor = .secondaryLabel
+            durationLabel.isHidden = false
+        } else {
+            durationLabel.text = nil
+            durationLabel.isHidden = true
+        }
+    }
+
     override func prepareForReuse() {
         super.prepareForReuse()
+        isInProgressFeed = false
         titleLabel.text = nil
         timeLabel.text = nil
         durationLabel.text = nil
@@ -261,18 +343,41 @@ final class LogCell: UICollectionViewCell {
         timeDurationBulletLabel.isHidden = true
         bulletBetweenDurationAndStart.isHidden = true
         noteBar.isHidden = true
-        mainRowLeadingToCard.constant = 12
         typeIconView.image = nil
         feedingStartLabel.text = nil
         feedingStartLabel.isHidden = true
-        cardView.backgroundColor = .secondarySystemGroupedBackground
     }
 
-    private static func icon(for type: LogType) -> UIImage? {
-        switch type {
-        case .feeding: return UIImage(named: "milk-icon")
+    override var intrinsicContentSize: CGSize {
+        CGSize(width: UIView.noIntrinsicMetric, height: Self.preferredRowHeight(for: listStyle))
+    }
+
+    override func preferredLayoutAttributesFitting(
+        _ layoutAttributes: UICollectionViewLayoutAttributes
+    ) -> UICollectionViewLayoutAttributes {
+        let attrs = super.preferredLayoutAttributesFitting(layoutAttributes)
+        attrs.size.height = Self.preferredRowHeight(for: listStyle)
+        return attrs
+    }
+
+    private static func icon(for log: BabyLog) -> UIImage? {
+        switch log.type {
+        case .feeding:
+            if log.feedingDetail?.sessionKind == .bottle {
+                return UIImage(named: "bottle-icon")
+            }
+            return UIImage(named: "milk-icon")
         case .diaper: return UIImage(named: "toilet-icon")
         case .bath: return UIImage(named: "bath-icon")
         }
+    }
+}
+
+private extension UIFont {
+    func withWeight(_ weight: UIFont.Weight) -> UIFont {
+        let descriptor = fontDescriptor.addingAttributes([
+            .traits: [UIFontDescriptor.TraitKey.weight: weight]
+        ])
+        return UIFont(descriptor: descriptor, size: pointSize)
     }
 }

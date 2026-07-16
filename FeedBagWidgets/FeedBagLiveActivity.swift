@@ -5,6 +5,7 @@
 
 import ActivityKit
 import AppIntents
+import CoreText
 import SwiftUI
 import UIKit
 import WidgetKit
@@ -52,7 +53,7 @@ private struct IdleSinceLastFeedTimer: View {
     let endedAt: Date
     var font: Font
     var textAlignment: TextAlignment = .leading
-    /// When set (e.g. `56`), matches `CompactIslandElapsed` so the compact pill stays a predictable width.
+    /// When set, matches `CompactIslandElapsed` width so idle/active compact trailing align in the island.
     var fixedWidth: CGFloat? = nil
 
     var body: some View {
@@ -104,10 +105,69 @@ private struct TotalElapsedLabel: View {
     }
 }
 
-/// Compact Dynamic Island elapsed timer. `TimelineView` only fires a handful of times
-/// in Live Activities, so we use `Text(…, style: .timer)`. Do not cap width: a small
-/// `maxWidth` truncates as soon as the digit count grows (e.g. 10:00). `fixedSize`
-/// keeps the system from compressing the label to fit a generic proposal.
+/// Rounded semibold ~14pt with tabular digits, matching `CompactIslandElapsed`’s SwiftUI font stack for sizing.
+private enum CompactIslandElapsedMetrics {
+    private static let pointSize: CGFloat = 14
+
+    private static let uiFont: UIFont = {
+        let base = UIFont.systemFont(ofSize: pointSize, weight: .semibold)
+        let rounded =
+            base.fontDescriptor.withDesign(.rounded)
+            ?? base.fontDescriptor
+        let monospacedDigitSettings: [[UIFontDescriptor.FeatureKey: Int]] = [
+            [
+                .featureIdentifier: kNumberSpacingType,
+                .typeIdentifier: kMonospacedNumbersSelector,
+            ],
+        ]
+        let descriptor = rounded.addingAttributes([
+            .featureSettings: monospacedDigitSettings,
+        ])
+        return UIFont(descriptor: descriptor, size: pointSize)
+    }()
+
+    /// Running & sub-hour: `m:ss` through `59:59` (`Text(…, style: .timer)` matches this shape on the island).
+    /// At 1h+ use `H:MM:SS`. Paused uses `compactElapsedLabel` (`m:ss` / `h:mm`).
+    private static func sizingString(totalSeconds: Int, isRunningTimer: Bool) -> String {
+        let secs = max(0, totalSeconds)
+        if isRunningTimer {
+            let h = secs / 3600
+            let m = (secs % 3600) / 60
+            let s = secs % 60
+            if h == 0 {
+                return String(format: "%d:%02d", m, s)
+            }
+            return String(format: "%d:%02d:%02d", h, m, s)
+        }
+        return compactElapsedLabel(totalSeconds: secs)
+    }
+
+    static func frameWidth(for state: FeedingActivityAttributes.ContentState, referenceNow: Date = .now) -> CGFloat {
+        let sessionStart = state.sideStartedAt.addingTimeInterval(-(state.leftDuration + state.rightDuration))
+        let totalSeconds: Int
+        if state.isPaused {
+            totalSeconds = Int(state.leftDuration + state.rightDuration)
+        } else {
+            totalSeconds = Int(referenceNow.timeIntervalSince(sessionStart))
+        }
+        let label = sizingString(totalSeconds: totalSeconds, isRunningTimer: !state.isPaused)
+        let textWidth = (label as NSString).size(withAttributes: [.font: uiFont]).width
+        let floorLabel: String
+        if state.isPaused {
+            floorLabel = "0:00"
+        } else if totalSeconds < 3600 {
+            floorLabel = "0:00"
+        } else {
+            floorLabel = "0:00:00"
+        }
+        let floorWidth = (floorLabel as NSString).size(withAttributes: [.font: uiFont]).width
+        let slack: CGFloat = 3
+        return max(ceil(textWidth) + slack, ceil(floorWidth) + slack)
+    }
+}
+
+/// Compact Dynamic Island elapsed timer. `Text(…, style: .timer)` ticks on its own; the **frame** must still
+/// track elapsed time so widths grow at `9:59` → `10:00` (extra digit). `TimelineView` re-measures every second.
 private struct CompactIslandElapsed: View {
     let state: FeedingActivityAttributes.ContentState
     private static let font = Font.system(size: 14, weight: .semibold, design: .rounded)
@@ -117,18 +177,38 @@ private struct CompactIslandElapsed: View {
     }
 
     var body: some View {
-        Group {
-            if state.isPaused {
-                Text(compactElapsedLabel(totalSeconds: Int(state.leftDuration + state.rightDuration)))
-            } else {
-                Text(sessionStartForTimer, style: .timer)
+        if state.isPaused {
+            pausedElapsed
+        } else {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                runningElapsed(referenceNow: context.date)
             }
+        }
+    }
+
+    private var pausedElapsed: some View {
+        Group {
+            Text(compactElapsedLabel(totalSeconds: Int(state.leftDuration + state.rightDuration)))
         }
         .font(Self.font)
         .monospacedDigit()
         .foregroundStyle(.white)
         .lineLimit(1)
-        .frame(width: 56, alignment: .trailing)
+        .frame(width: CompactIslandElapsedMetrics.frameWidth(for: state), alignment: .trailing)
+    }
+
+    private func runningElapsed(referenceNow: Date) -> some View {
+        Group {
+            Text(sessionStartForTimer, style: .timer)
+        }
+        .font(Self.font)
+        .monospacedDigit()
+        .foregroundStyle(.white)
+        .lineLimit(1)
+        .frame(
+            width: CompactIslandElapsedMetrics.frameWidth(for: state, referenceNow: referenceNow),
+            alignment: .trailing
+        )
     }
 }
 
@@ -357,7 +437,7 @@ private struct LockScreenFeedingView: View {
 
     private var activeLockScreenView: some View {
         VStack(spacing: 14) {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(alignment: .top, spacing: 6) {
                 LiveActivityMilkIcon(sideLength: 34)
                     .padding(.top, 2)
 

@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import os
 
 extension Notification.Name {
     static let logsDidChange = Notification.Name("feedbag.logsDidChange")
@@ -64,6 +65,7 @@ final class LogStore {
     }
 
     func load() {
+        migrateLegacyDocumentsLogIntoAppGroupIfNeeded()
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             logs = []
             return
@@ -78,11 +80,32 @@ final class LogStore {
     }
 
     private func persist() {
+        migrateLegacyDocumentsLogIntoAppGroupIfNeeded()
+        let groupPath = AppGroup.containerURL?.path ?? "(nil)"
         do {
             let data = try encoder.encode(logs)
             try data.write(to: fileURL, options: [.atomic])
+            if AppGroup.containerURL != nil,
+                let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+            {
+                let docCopy = docs.appendingPathComponent(fileName, isDirectory: false)
+                try data.write(to: docCopy, options: [.atomic])
+            }
+            let latest = logs.first
+            let kindStr: String =
+                latest?.feedingDetail.flatMap {
+                    sessionKindSummary($0.sessionKind)
+                } ?? "(no detail)"
+            let ml = latest?.feedingDetail?.bottleVolumeML
+            FeedBagDiag.log.info(
+                "persist logs.json path=\(self.fileURL.path) appGroupContainer=\(groupPath) bytes=\(data.count) logCount=\(self.logs.count) latestKind=\(kindStr) latestStart=\(String(describing: latest?.startDate)) bottleML=\(String(describing: ml))"
+            )
+            FeedBagWidgetSyncMarkers.noteLogsPersisted(logCount: self.logs.count, logsFilePath: self.fileURL.path)
+            FeedBagWidgetSyncMarkers.synchronizeSuiteForCrossProcessReads()
         } catch {
-            // Best-effort persistence
+            FeedBagDiag.log.error(
+                "persist FAILED path=\(self.fileURL.path) appGroupContainer=\(groupPath) error=\(String(describing: error))"
+            )
         }
         NotificationCenter.default.post(name: .logsDidChange, object: nil)
         // Widget reads `baby_logs.json` from the app group — reload timelines so deletes/edits show immediately
@@ -90,8 +113,41 @@ final class LogStore {
         FeedBagWidgetConfiguration.reloadFeedingWidgetTimelines()
     }
 
+    /// Log-friendly subtype for diagnostics.
+    private func sessionKindSummary(_ kind: FeedingSessionKind) -> String {
+        switch kind {
+        case .breast: return "breast"
+        case .bottle: return "bottle"
+        }
+    }
+
     private func sortLogs() {
         logs.sort { $0.startDate > $1.startDate }
+    }
+
+    /// Widgets and extensions only read `baby_logs.json` in the app group. If an older build (or a mis-signed run)
+    /// wrote logs under Documents while a stale copy lived in the group, merge forward so the widget sees fresh data.
+    private func migrateLegacyDocumentsLogIntoAppGroupIfNeeded() {
+        guard let group = AppGroup.containerURL else { return }
+        let dest = group.appendingPathComponent(fileName, isDirectory: false)
+        guard let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return
+        }
+        let src = docs.appendingPathComponent(fileName, isDirectory: false)
+        guard FileManager.default.fileExists(atPath: src.path) else { return }
+
+        if !FileManager.default.fileExists(atPath: dest.path) {
+            try? FileManager.default.copyItem(at: src, to: dest)
+            return
+        }
+        guard let srcDate = try? FileManager.default.attributesOfItem(atPath: src.path)[.modificationDate]
+            as? Date,
+            let destDate = try? FileManager.default.attributesOfItem(atPath: dest.path)[.modificationDate]
+                as? Date,
+            srcDate > destDate
+        else { return }
+        try? FileManager.default.removeItem(at: dest)
+        try? FileManager.default.copyItem(at: src, to: dest)
     }
 
     func allLogs() -> [BabyLog] {
@@ -161,14 +217,15 @@ final class LogStore {
         persist()
     }
 
-    /// Most recent completed feeding by `endDate`; falls back to most recent feeding log.
+    /// Most recent feeding by completed `feedingEndedAt`; falls back to newest feeding start.
     func mostRecentFeeding() -> BabyLog? {
         let feedings = logs.filter { $0.type == .feeding }
-        let completed = feedings
-            .filter { $0.feedingDetail?.endTime != nil }
-            .sorted { ($0.feedingDetail?.endTime ?? .distantPast) > ($1.feedingDetail?.endTime ?? .distantPast) }
-        if let first = completed.first { return first }
-        return feedings.first
+        guard !feedings.isEmpty else { return nil }
+        return feedings.max(by: { a, b in
+            let ae = a.feedingEndedAt ?? a.startDate
+            let be = b.feedingEndedAt ?? b.startDate
+            return ae < be
+        })
     }
 
     func calendarDateRange() -> DateInterval {
@@ -181,6 +238,17 @@ final class LogStore {
         }
         let start = cal.date(byAdding: .day, value: -7, to: cal.startOfDay(for: now))!
         return DateInterval(start: start, end: end)
+    }
+
+    /// Calendar week starts (Sunday/Monday per locale) for which at least one log exists.
+    func weekStartsWithData(calendar: Calendar = .current) -> Set<Date> {
+        var result: Set<Date> = []
+        for log in logs {
+            if let ws = calendar.dateInterval(of: .weekOfYear, for: log.startDate)?.start {
+                result.insert(ws)
+            }
+        }
+        return result
     }
 
     func sessionEventsBucketed() -> [Date: [SessionEvent]] {
@@ -230,14 +298,18 @@ final class LogStore {
         let cal = Calendar.current
         let todayStart = cal.startOfDay(for: now)
 
-        for dayOffset in -6...0 {
+        for dayOffset in -55...0 {
             let dayStart = cal.date(byAdding: .day, value: dayOffset, to: todayStart)!
             let nFeedings = Int.random(in: 9...12, using: &rng)
             let nDiapers = Int.random(in: 6...10, using: &rng)
             let feedingTimes = feedingTimesForDay(dayStart: dayStart, count: nFeedings, rng: &rng)
             let diaperTimes = diaperTimesForDay(dayStart: dayStart, count: nDiapers, rng: &rng)
             for t in feedingTimes {
-                samples.append(makeSampleFeeding(at: t, rng: &rng))
+                if Int.random(in: 0..<100, using: &rng) < 18 {
+                    samples.append(makeSampleBottle(at: t, rng: &rng))
+                } else {
+                    samples.append(makeSampleFeeding(at: t, rng: &rng))
+                }
             }
             for t in diaperTimes {
                 samples.append(makeSampleDiaper(at: t, rng: &rng))
@@ -383,6 +455,28 @@ final class LogStore {
                 startingSide: starting,
                 currentSide: starting
             )
+        )
+    }
+
+    private static func makeSampleBottle(at start: Date, rng: inout SplitMix64) -> BabyLog {
+        let ml = Double([60, 90, 120, 150, 180, 210].randomElement(using: &rng)!)
+        let liquid = BottleLiquidKind.allCases.randomElement(using: &rng)!
+        let detail = FeedingDetail(
+            startTime: start,
+            endTime: start,
+            leftBreastDuration: 0,
+            rightBreastDuration: 0,
+            startingSide: .left,
+            currentSide: .left,
+            sessionKind: .bottle,
+            bottleVolumeML: ml,
+            bottleLiquidKind: liquid
+        )
+        return BabyLog(
+            type: .feeding,
+            startDate: start,
+            endDate: start,
+            feedingDetail: detail
         )
     }
 

@@ -12,15 +12,27 @@ public enum FeedBagDeepLink {
     /// Scheme for deep links and widget `widgetURL` (e.g. `feedbag://`).
     public static let urlScheme = "feedbag"
     public static let activeFeedingHost = "active-feeding"
+    /// Used by the home widget B button to jump straight into the bottle entry sheet.
+    public static let addBottleHost = "add-bottle"
 
     /// Opens the in-app feeding sheet when a session is active (used by Live Activity `widgetURL`).
     public static var openActiveFeeding: URL {
         URL(string: "\(urlScheme)://\(activeFeedingHost)")!
     }
 
+    /// Opens the bottle entry sheet directly (used by widget B quick-add button).
+    public static var openAddBottle: URL {
+        URL(string: "\(urlScheme)://\(addBottleHost)")!
+    }
+
     public static func matchesOpenActiveFeeding(_ url: URL) -> Bool {
         url.scheme?.caseInsensitiveCompare(urlScheme) == .orderedSame
             && url.host?.caseInsensitiveCompare(activeFeedingHost) == .orderedSame
+    }
+
+    public static func matchesOpenAddBottle(_ url: URL) -> Bool {
+        url.scheme?.caseInsensitiveCompare(urlScheme) == .orderedSame
+            && url.host?.caseInsensitiveCompare(addBottleHost) == .orderedSame
     }
 }
 

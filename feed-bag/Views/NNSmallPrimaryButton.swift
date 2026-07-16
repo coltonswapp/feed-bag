@@ -18,19 +18,26 @@ final class NNSmallPrimaryButton: UIButton {
          foregroundColor: UIColor = .white) {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
-        layer.cornerRadius = 14
         clipsToBounds = true
-        setTitle(title, for: .normal)
-        setTitleColor(foregroundColor, for: .normal)
-        titleLabel?.font = .bodyM
-        self.backgroundColor = backgroundColor
-        setImage(image, for: .normal)
-        imageView?.tintColor = foregroundColor
+
+        var cfg = UIButton.Configuration.filled()
+        cfg.title = title
+        cfg.image = image
         if image != nil {
             semanticContentAttribute = .forceLeftToRight
-            imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 6)
-            titleEdgeInsets = UIEdgeInsets(top: 0, left: 6, bottom: 0, right: 0)
+            cfg.imagePlacement = .leading
+            cfg.imagePadding = 6
         }
+        cfg.baseForegroundColor = foregroundColor
+        cfg.baseBackgroundColor = backgroundColor
+        cfg.cornerStyle = .fixed
+        cfg.background.cornerRadius = 14
+        cfg.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var out = incoming
+            out.font = UIFont.bodyM
+            return out
+        }
+        configuration = cfg
 
         addTarget(self, action: #selector(touchDownAnim), for: .touchDown)
         addTarget(self, action: #selector(touchCancelAnim), for: [.touchDragExit, .touchCancel])
@@ -44,7 +51,9 @@ final class NNSmallPrimaryButton: UIButton {
     }
 
     func setTitle(_ title: String) {
-        setTitle(title, for: .normal)
+        guard var cfg = configuration else { return }
+        cfg.title = title
+        configuration = cfg
     }
 
     private var originalBackground: UIColor?
@@ -52,7 +61,7 @@ final class NNSmallPrimaryButton: UIButton {
     override func didMoveToSuperview() {
         super.didMoveToSuperview()
         if originalBackground == nil {
-            originalBackground = backgroundColor
+            originalBackground = configuration?.baseBackgroundColor
         }
     }
 
@@ -74,21 +83,31 @@ final class NNSmallPrimaryButton: UIButton {
     @objc private func touchDownAnim() {
         UIView.animate(withDuration: 0.075) {
             self.transform = CGAffineTransform(scaleX: 0.97, y: 0.97)
-            self.backgroundColor = self.backgroundColor?.nn_smallBtnDarker(by: 15)
+            if var cfg = self.configuration {
+                let base = cfg.baseBackgroundColor ?? self.originalBackground ?? .tintColor
+                cfg.baseBackgroundColor = base.nn_smallBtnDarker(by: 15)
+                self.configuration = cfg
+            }
         }
     }
 
     @objc private func touchCancelAnim() {
         UIView.animate(withDuration: 0.075) {
             self.transform = .identity
-            self.backgroundColor = self.originalBackground
+            if var cfg = self.configuration, let orig = self.originalBackground {
+                cfg.baseBackgroundColor = orig
+                self.configuration = cfg
+            }
         }
     }
 
     @objc private func touchUpAnim() {
         UIView.animate(withDuration: 0.075) {
             self.transform = .identity
-            self.backgroundColor = self.originalBackground
+            if var cfg = self.configuration, let orig = self.originalBackground {
+                cfg.baseBackgroundColor = orig
+                self.configuration = cfg
+            }
         }
     }
 }

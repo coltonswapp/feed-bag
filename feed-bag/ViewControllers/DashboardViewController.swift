@@ -74,6 +74,9 @@ final class DashboardViewController: UIViewController {
                 self.weekFocusDate = next
                 self.refreshCharts()
             }
+            weekNavigatorView.onCenterTapped = { [weak self] in
+                self?.presentWeekPicker()
+            }
         }
 
         chartsState = DashboardChartsState(
@@ -121,6 +124,21 @@ final class DashboardViewController: UIViewController {
             name: .appAccentColorDidChange,
             object: nil
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(feedingPreferencesDidChange),
+            name: .feedBagFeedingPreferencesDidChange,
+            object: nil
+        )
+
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) {
+            (traitEnvironment: DashboardViewController, previousTraitCollection: UITraitCollection) in
+            if traitEnvironment.traitCollection.hasDifferentColorAppearance(
+                comparedTo: previousTraitCollection
+            ) {
+                traitEnvironment.applyNavigationBarChrome()
+            }
+        }
     }
 
     private static let weekNavigatorHeight: CGFloat = 68
@@ -128,14 +146,6 @@ final class DashboardViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        applyNavigationBarChrome()
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else {
-            return
-        }
         applyNavigationBarChrome()
     }
 
@@ -154,7 +164,7 @@ final class DashboardViewController: UIViewController {
         ]
         let buttonAttrs: [NSAttributedString.Key: Any] = [.foregroundColor: UIColor.label]
         appearance.buttonAppearance.normal.titleTextAttributes = buttonAttrs
-        appearance.doneButtonAppearance.normal.titleTextAttributes = buttonAttrs
+        appearance.prominentButtonAppearance.normal.titleTextAttributes = buttonAttrs
         appearance.backButtonAppearance.normal.titleTextAttributes = buttonAttrs
         bar.standardAppearance = appearance
         bar.scrollEdgeAppearance = appearance
@@ -166,6 +176,8 @@ final class DashboardViewController: UIViewController {
     deinit {
         NotificationCenter.default.removeObserver(self, name: .logsDidChange, object: nil)
         NotificationCenter.default.removeObserver(self, name: .appAccentColorDidChange, object: nil)
+        NotificationCenter.default.removeObserver(
+            self, name: .feedBagFeedingPreferencesDidChange, object: nil)
     }
 
     private var isSingleCalendarDayMode: Bool {
@@ -205,6 +217,26 @@ final class DashboardViewController: UIViewController {
         )
     }
 
+    private func presentWeekPicker() {
+        let vc = WeekPickerViewController(
+            selectedWeekContaining: weekFocusDate,
+            loggedWeekStarts: logStore.weekStartsWithData()
+        )
+        vc.onWeekSelected = { [weak self] weekStart in
+            guard let self else { return }
+            self.weekFocusDate = weekStart
+            self.refreshCharts()
+        }
+        let nav = UINavigationController(rootViewController: vc)
+        nav.modalPresentationStyle = .pageSheet
+        if let sheet = nav.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.prefersGrabberVisible = true
+        }
+        present(nav, animated: true)
+        AppHaptics.superLight()
+    }
+
     private func refreshCharts() {
         guard let chartsState else { return }
         withAnimation(.spring(response: 0.42, dampingFraction: 0.86)) {
@@ -231,6 +263,10 @@ final class DashboardViewController: UIViewController {
     }
 
     @objc private func accentDidChange() {
+        refreshCharts()
+    }
+
+    @objc private func feedingPreferencesDidChange() {
         refreshCharts()
     }
 

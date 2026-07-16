@@ -202,6 +202,13 @@ final class DayNavigatorPaletteView: UIView {
       dayFormatter: Self.dayFormatter
     )
 
+    if skipNextSlideAnimation {
+      skipNextSlideAnimation = false
+      dayTitleCarousel.setStatic(triple: triple)
+      lastDisplayedDay = dayStart
+      return
+    }
+
     if let previous = lastDisplayedDay,
       !calendar.isDate(previous, inSameDayAs: dayStart),
       let delta = calendar.dateComponents([.day], from: previous, to: dayStart).day,
@@ -223,6 +230,72 @@ final class DayNavigatorPaletteView: UIView {
 
     lastDisplayedDay = dayStart
   }
+
+  /// Skip the title carousel slide when the day pager already animated (e.g. user swipe).
+  func noteDayChangedByUserSwipe() {
+    skipNextSlideAnimation = true
+  }
+
+  /// Slides the title carousel one day without changing app state — pairs with an arrow-driven page turn.
+  func animateOneDayStep(
+    by delta: Int,
+    from currentDate: Date,
+    earliestDay: Date,
+    latestDay: Date,
+    calendar: Calendar = .current
+  ) {
+    guard delta != 0 else { return }
+    let dayStart = calendar.startOfDay(for: currentDate)
+    let earliest = calendar.startOfDay(for: earliestDay)
+    let latest = calendar.startOfDay(for: latestDay)
+    guard
+      let raw = calendar.date(byAdding: .day, value: delta, to: dayStart)
+    else { return }
+    let newDay = calendar.startOfDay(for: raw)
+    guard newDay >= earliest, newDay <= latest else { return }
+
+    let triple = DayTitleCarouselView.Triple.titles(
+      center: newDay,
+      earliest: earliest,
+      latest: latest,
+      calendar: calendar,
+      dayFormatter: Self.dayFormatter
+    )
+    let direction: DayTitleCarouselView.StepDirection = delta > 0 ? .forward : .back
+    dayTitleCarousel.applyWithSlide(
+      fromPreviousCenterDay: dayStart,
+      newTriple: triple,
+      direction: direction,
+      earliest: earliest,
+      latest: latest,
+      calendar: calendar,
+      dayFormatter: Self.dayFormatter
+    )
+  }
+
+  func setChevronsEnabled(_ enabled: Bool) {
+    prevButton.isUserInteractionEnabled = enabled
+    nextButton.isUserInteractionEnabled = enabled
+  }
+
+  /// Cancels an in-flight title slide and snaps back to `selectedDate`.
+  func resync(
+    selectedDate: Date,
+    earliestDay: Date,
+    latestDay: Date,
+    calendar: Calendar = .current
+  ) {
+    dayTitleCarousel.cancelPendingAnimation()
+    skipNextSlideAnimation = true
+    configure(
+      selectedDate: selectedDate,
+      earliestDay: earliestDay,
+      latestDay: latestDay,
+      calendar: calendar
+    )
+  }
+
+  private var skipNextSlideAnimation = false
 }
 
 // MARK: - Day title carousel (prev / current / next slots, clipped)
@@ -422,6 +495,12 @@ private final class DayTitleCarouselView: UIView {
       }
       .max() ?? 0
     slotWidthConstraint.constant = max(ceil(w) + Self.slotHorizontalPadding, 64)
+  }
+
+  func cancelPendingAnimation() {
+    pendingAnimator?.stopAnimation(true)
+    pendingAnimator = nil
+    host.transform = .identity
   }
 }
 
@@ -794,12 +873,15 @@ final class WeekNavigatorPaletteView: UIView {
     Self.attachPressScaling(nextButton, container: nextGlass)
 
     weekTitleCarousel.translatesAutoresizingMaskIntoConstraints = false
+    weekTitleCarousel.isUserInteractionEnabled = false
     weekTitleCarousel.layoutAnimationHost = self
     centerButton.addSubview(weekTitleCarousel)
 
     var centerConfig = UIButton.Configuration.plain()
     // Week labels are wide; keep insets modest so the pill stays proportional to the chevrons.
-    centerConfig.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20)
+    // Vertical insets must be large enough that the button fills the full pill height so the
+    // entire glass surface is tappable, not just the text line.
+    centerConfig.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 20, bottom: 14, trailing: 20)
     centerConfig.attributedTitle = nil
     centerConfig.title = " "
     centerConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in

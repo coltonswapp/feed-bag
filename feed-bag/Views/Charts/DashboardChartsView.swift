@@ -33,6 +33,7 @@ final class DashboardChartsState: ObservableObject {
 
 struct DashboardChartsView: View {
     @ObservedObject var state: DashboardChartsState
+    @Environment(\.displayScale) private var displayScale
 
     /// Disables the outer `ScrollView` while scrubbing a chart so vertical scroll doesn’t steal the gesture.
     @State private var lockOuterScrollForChart = false
@@ -67,7 +68,9 @@ struct DashboardChartsView: View {
                     Group {
                         statisticsScopeNote
                         overviewSection
-                        breastDistributionSection
+                        if stats.summary.breastSessionCount > 0 {
+                            breastDistributionSection
+                        }
                         if stats.range == .calendarWeek {
                             chartSection("Feeds per day") {
                                 DailyFeedCountChart(
@@ -160,6 +163,14 @@ struct DashboardChartsView: View {
                     metricCell(label: "Feeds", count: s.sessionCount)
                     metricCell(label: "Total Time", value: Self.formatDuration(s.totalDuration))
                     metricCell(label: "Avg Feed", value: s.averageSession.map(Self.formatDuration) ?? "—")
+                }
+                if s.bottleFeedCount > 0 {
+                    cardDivider
+                    metricRow {
+                        metricCell(label: "Breast", count: s.breastSessionCount)
+                        metricCell(label: "Bottle", count: s.bottleFeedCount)
+                        metricCell(label: "Bottle vol", value: Self.formatBottleVolumeTotal(s.totalBottleVolumeML))
+                    }
                 }
                 cardDivider
                 metricRow {
@@ -370,13 +381,13 @@ struct DashboardChartsView: View {
                     .foregroundStyle(.primary)
                     .contentTransition(.interpolate)
             } else {
-                HStack(spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
                     ForEach(Array(tokens.enumerated()), id: \.offset) { index, token in
                         if index > 0 {
                             Text(" ")
                                 .font(.system(size: Self.durationDigitSize, weight: .bold, design: .rounded))
                         }
-                        HStack(spacing: 0) {
+                        HStack(alignment: .firstTextBaseline, spacing: 0) {
                             Text(token.digits)
                                 .font(.system(size: Self.durationDigitSize, weight: .bold, design: .rounded))
                                 .monospacedDigit()
@@ -413,7 +424,7 @@ struct DashboardChartsView: View {
     private var cardDivider: some View {
         Rectangle()
             .fill(Color(uiColor: .separator).opacity(0.4))
-            .frame(height: 1 / UIScreen.main.scale)
+            .frame(height: 1 / displayScale)
             .padding(.horizontal, 12)
     }
 
@@ -437,7 +448,7 @@ struct DashboardChartsView: View {
     // MARK: - Formatting
 
     /// Unambiguous duration labels: hours/minutes or minutes/seconds (never bare `m:s`).
-    static func formatDuration(_ t: TimeInterval) -> String {
+    nonisolated static func formatDuration(_ t: TimeInterval) -> String {
         let total = Int(t.rounded())
         let h = total / 3600
         let m = (total % 3600) / 60
@@ -452,8 +463,13 @@ struct DashboardChartsView: View {
     }
 
     /// Formats a **minute** total (e.g. chart Y values) using the same rules as `formatDuration`.
-    static func formatDurationFromMinutes(_ minutes: Double) -> String {
+    nonisolated static func formatDurationFromMinutes(_ minutes: Double) -> String {
         formatDuration(minutes * 60)
+    }
+
+    static func formatBottleVolumeTotal(_ ml: Double) -> String {
+        guard ml > 0 else { return "—" }
+        return UserSettings.bottleVolumeDisplayUnit.format(volumeML: ml)
     }
 }
 
@@ -570,7 +586,7 @@ private struct ChartPlotScrubLayer: View {
     }
 }
 
-private struct GroupedFeedingSession: Identifiable {
+private struct GroupedFeedingSession: Identifiable, Equatable {
     let id: String
     let startTime: Date
     let leftMinutes: Double
@@ -593,6 +609,31 @@ private func groupedFeedingSessions(from bars: [FeedingStatistics.SessionBarRow]
 private func nearestGroupedSession(to date: Date, sessions: [GroupedFeedingSession]) -> GroupedFeedingSession? {
     guard !sessions.isEmpty else { return nil }
     return sessions.min(by: { abs($0.startTime.timeIntervalSince(date)) < abs($1.startTime.timeIntervalSince(date)) })
+}
+
+private enum FeedChartScrubSelection: Equatable {
+    case breast(GroupedFeedingSession)
+    case bottle(FeedingStatistics.BottleFeedBarRow)
+}
+
+private func nearestFeedChartScrubSelection(
+    to date: Date,
+    sessions: [GroupedFeedingSession],
+    bottles: [FeedingStatistics.BottleFeedBarRow]
+) -> FeedChartScrubSelection? {
+    let breast = nearestGroupedSession(to: date, sessions: sessions)
+    let bottle = bottles.min(by: {
+        abs($0.startTime.timeIntervalSince(date)) < abs($1.startTime.timeIntervalSince(date))
+    })
+    switch (breast, bottle) {
+    case (nil, nil): return nil
+    case let (b?, nil): return .breast(b)
+    case let (nil, o?): return .bottle(o)
+    case let (b?, o?):
+        let db = abs(b.startTime.timeIntervalSince(date))
+        let dob = abs(o.startTime.timeIntervalSince(date))
+        return db <= dob ? .breast(b) : .bottle(o)
+    }
 }
 
 private func nearestDailyPoint(to date: Date, points: [FeedingStatistics.DailyPoint]) -> FeedingStatistics.DailyPoint? {
@@ -672,15 +713,13 @@ private struct DailyFeedCountChart: View {
 
     private var chartBody: some View {
         Chart(stats.dailyFeedCounts) { day in
+            let isSelected = highlightedDayStart.map { Calendar.current.isDate($0, inSameDayAs: day.dayStart) } ?? false
             BarMark(
                 x: .value("Day", day.dayStart, unit: .day),
                 y: .value("Feeds", day.feedCount)
             )
-            .foregroundStyle(accentColor.opacity(0.88))
-            .opacity(
-                highlightedDayStart.map { Calendar.current.isDate($0, inSameDayAs: day.dayStart) ? 1 : ChartScrub.dimmedBarOpacity }
-                    ?? 1
-            )
+            .foregroundStyle(accentColor.opacity(isSelected ? 1.0 : 0.5).gradient)
+            .cornerRadius(4)
         }
         .chartYAxisLabel("Feeds")
         .chartXAxis {
@@ -693,7 +732,7 @@ private struct DailyFeedCountChart: View {
         .chartYScale(domain: 0...yAxisMax)
         .chartOverlay { proxy in
             GeometryReader { geo in
-                let plot = geo[proxy.plotAreaFrame]
+                let plot = proxy.plotFrame.map { geo[$0] } ?? .zero
                 ZStack(alignment: .topLeading) {
                     if let x = ruleXInGeometry {
                         Path { p in
@@ -758,22 +797,40 @@ private struct SessionFeedingChart: View {
     @State private var ruleXInGeometry: CGFloat?
     @State private var scrubPointInGeometry: CGPoint?
 
+    /// Fixed chart height for bottle logs so they read as a light tick, not competing with nursing minutes.
+    private static let bottleMarkMinutes: Double = 4
+
     private var sessions: [GroupedFeedingSession] {
         groupedFeedingSessions(from: stats.sessionBars)
     }
 
+    private var bottleBarHalfWidth: TimeInterval {
+        max(45, stats.interval.duration * 0.00022)
+    }
+
+    private var bottleMarkStyle: LinearGradient {
+        LinearGradient(
+            colors: [
+                accentColor.opacity(0.3),
+                accentColor.opacity(0.5),
+            ],
+            startPoint: .bottom,
+            endPoint: .top
+        )
+    }
+
     /// Y upper bound so the tallest stacked bar uses ~75% of the plot (headroom above the max).
     private var yAxisMaxMinutes: Double {
-        let m = sessions.map(\.totalMinutes).max() ?? 0
+        let breastMax = sessions.map(\.totalMinutes).max() ?? 0
+        let floor = stats.bottleFeedBars.isEmpty ? 0 : Self.bottleMarkMinutes
+        let m = max(breastMax, floor)
         guard m > 0 else { return 1 }
         return m / 0.75
     }
 
-    /// Session nearest the scrub X; used to dim other sessions’ bars.
-    private var highlightedSessionId: String? {
-        guard let d = selectedDate,
-              let s = nearestGroupedSession(to: d, sessions: sessions) else { return nil }
-        return s.id
+    private var scrubSelection: FeedChartScrubSelection? {
+        guard let d = selectedDate else { return nil }
+        return nearestFeedChartScrubSelection(to: d, sessions: sessions, bottles: stats.bottleFeedBars)
     }
 
     private static let timeFormatter: DateFormatter = {
@@ -784,7 +841,7 @@ private struct SessionFeedingChart: View {
 
     var body: some View {
         Group {
-            if stats.sessionBars.isEmpty {
+            if stats.sessionBars.isEmpty && stats.bottleFeedBars.isEmpty {
                 Text("No feedings in this range")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -795,17 +852,99 @@ private struct SessionFeedingChart: View {
         }
     }
 
+    private func breastRowOpacity(row: FeedingStatistics.SessionBarRow) -> Double {
+        guard let scrubSelection else { return 1 }
+        switch scrubSelection {
+        case .breast(let g): return g.id == row.sessionId ? 1 : ChartScrub.dimmedBarOpacity
+        case .bottle: return ChartScrub.dimmedBarOpacity
+        }
+    }
+
+    private func bottleMarkOpacity(logId: String) -> Double {
+        guard let scrubSelection else { return 1 }
+        switch scrubSelection {
+        case .breast: return ChartScrub.dimmedBarOpacity
+        case .bottle(let bot): return bot.logId == logId ? 1 : ChartScrub.dimmedBarOpacity
+        }
+    }
+
+    @ViewBuilder
+    private var scrubTooltip: some View {
+        if let sel = scrubSelection, let anchor = scrubPointInGeometry {
+            switch sel {
+            case .breast(let s):
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Self.timeFormatter.string(from: s.startTime))
+                        .font(.caption.weight(.semibold))
+                    Text(String(format: "Total %.0f min", s.totalMinutes))
+                        .font(.caption.weight(.medium))
+                    Text(String(format: "L %.0f min · R %.0f min", s.leftMinutes, s.rightMinutes))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(8)
+                .frame(maxWidth: ChartScrub.tooltipMaxWidth, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .background(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .fill(.ultraThinMaterial)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+                )
+                .accessibilityElement(children: .combine)
+            case .bottle(let bot):
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Self.timeFormatter.string(from: bot.startTime))
+                        .font(.caption.weight(.semibold))
+                    Text("Bottle")
+                        .font(.caption.weight(.medium))
+                    if let ml = bot.volumeML, ml > 0 {
+                        Text(UserSettings.bottleVolumeDisplayUnit.format(volumeML: ml))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(8)
+                .frame(maxWidth: ChartScrub.tooltipMaxWidth, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .background(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .fill(.ultraThinMaterial)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+                )
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
     private var chartBody: some View {
-        Chart(stats.sessionBars) { row in
-            BarMark(
-                x: .value("Time", row.startTime),
-                y: .value("Minutes", row.durationMinutes),
-                stacking: .standard
-            )
-            .foregroundStyle(by: .value("Side", row.sideLabel))
-            .opacity(
-                highlightedSessionId.map { $0 == row.sessionId ? 1 : ChartScrub.dimmedBarOpacity } ?? 1
-            )
+        let halfWidth = bottleBarHalfWidth
+        return Chart {
+            ForEach(stats.sessionBars) { row in
+                BarMark(
+                    x: .value("Time", row.startTime),
+                    y: .value("Minutes", row.durationMinutes),
+                    stacking: .standard
+                )
+                .foregroundStyle(by: .value("Side", row.sideLabel))
+                .opacity(breastRowOpacity(row: row))
+            }
+            ForEach(stats.bottleFeedBars) { bot in
+                RectangleMark(
+                    xStart: .value("Time", bot.startTime.addingTimeInterval(-halfWidth)),
+                    xEnd: .value("Time", bot.startTime.addingTimeInterval(halfWidth)),
+                    yStart: .value("Minutes", 0),
+                    yEnd: .value("Minutes", Self.bottleMarkMinutes)
+                )
+                .foregroundStyle(bottleMarkStyle)
+                .opacity(bottleMarkOpacity(logId: bot.logId))
+                .cornerRadius(2)
+            }
         }
         .chartForegroundStyleScale([
             "Left": leftBarColor,
@@ -824,7 +963,7 @@ private struct SessionFeedingChart: View {
         .chartYScale(domain: 0...yAxisMaxMinutes)
         .chartOverlay { proxy in
             GeometryReader { geo in
-                let plot = geo[proxy.plotAreaFrame]
+                let plot = proxy.plotFrame.map { geo[$0] } ?? .zero
                 ZStack(alignment: .topLeading) {
                     if let x = ruleXInGeometry {
                         Path { p in
@@ -834,29 +973,9 @@ private struct SessionFeedingChart: View {
                         .stroke(accentColor.opacity(0.55), lineWidth: 1.5)
                     }
 
-                    if let s = selectedDate.flatMap({ nearestGroupedSession(to: $0, sessions: sessions) }),
-                       let anchor = scrubPointInGeometry {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(Self.timeFormatter.string(from: s.startTime))
-                                .font(.caption.weight(.semibold))
-                            Text(String(format: "Total %.0f min", s.totalMinutes))
-                                .font(.caption.weight(.medium))
-                            Text(String(format: "L %.0f min · R %.0f min", s.leftMinutes, s.rightMinutes))
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(8)
-                        .frame(maxWidth: ChartScrub.tooltipMaxWidth, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .background(
-                            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                .fill(.ultraThinMaterial)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
-                        )
-                        .position(chartTooltipCenter(anchor: anchor, plot: plot))
+                    if scrubSelection != nil, let anchor = scrubPointInGeometry {
+                        scrubTooltip
+                            .position(chartTooltipCenter(anchor: anchor, plot: plot))
                     }
 
                     ChartPlotScrubLayer(
@@ -909,28 +1028,60 @@ private struct DailyFeedingChart: View {
         }
     }
 
-    private var chartBody: some View {
-        Chart(stats.dailyTotals) { day in
-            LineMark(
-                x: .value("Day", day.dayStart, unit: .day),
-                y: .value("Time (min)", day.totalMinutes)
-            )
-            .interpolationMethod(.catmullRom)
-            .foregroundStyle(accentColor)
+    private var selectedDayStart: Date? {
+        selectedDate.map { Calendar.current.startOfDay(for: $0) }
+    }
 
-            AreaMark(
-                x: .value("Day", day.dayStart, unit: .day),
-                y: .value("Time (min)", day.totalMinutes)
-            )
-            .interpolationMethod(.catmullRom)
-            .foregroundStyle(
-                LinearGradient(
-                    colors: [accentColor.opacity(0.35), accentColor.opacity(0.05)],
-                    startPoint: .top,
-                    endPoint: .bottom
+    private var sortedDailyTotals: [FeedingStatistics.DailyPoint] {
+        stats.dailyTotals.sorted { $0.dayStart < $1.dayStart }
+    }
+
+    private var yAxisMaxMinutes: Double {
+        let m = stats.dailyTotals.map(\.totalMinutes).max() ?? 0
+        guard m > 0 else { return 1 }
+        return m / 0.75
+    }
+
+    private var chartBody: some View {
+        Chart {
+            ForEach(sortedDailyTotals) { day in
+                AreaMark(
+                    x: .value("Day", day.dayStart, unit: .day),
+                    y: .value("Time (min)", day.totalMinutes)
                 )
-            )
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [
+                            accentColor.opacity(0.34),
+                            accentColor.opacity(0.04),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .interpolationMethod(.linear)
+            }
+            ForEach(sortedDailyTotals) { day in
+                LineMark(
+                    x: .value("Day", day.dayStart, unit: .day),
+                    y: .value("Time (min)", day.totalMinutes)
+                )
+                .foregroundStyle(accentColor.opacity(0.88))
+                .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                .interpolationMethod(.linear)
+            }
+            ForEach(sortedDailyTotals) { day in
+                let isSelected =
+                    selectedDayStart.map { Calendar.current.isDate(day.dayStart, inSameDayAs: $0) } ?? false
+                PointMark(
+                    x: .value("Day", day.dayStart, unit: .day),
+                    y: .value("Time (min)", day.totalMinutes)
+                )
+                .foregroundStyle(accentColor.opacity(isSelected ? 1.0 : 0.5))
+                .symbolSize(isSelected ? 81 : 49)
+            }
         }
+        .chartYScale(domain: 0...yAxisMaxMinutes)
         .chartYAxisLabel("Time", alignment: .trailing)
         .chartYAxis {
             AxisMarks(values: .automatic(desiredCount: 5)) { value in
@@ -953,7 +1104,7 @@ private struct DailyFeedingChart: View {
         }
         .chartOverlay { proxy in
             GeometryReader { geo in
-                let plot = geo[proxy.plotAreaFrame]
+                let plot = proxy.plotFrame.map { geo[$0] } ?? .zero
                 ZStack(alignment: .topLeading) {
                     if let x = ruleXInGeometry {
                         Path { p in
@@ -968,8 +1119,14 @@ private struct DailyFeedingChart: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(Self.dayFormatter.string(from: d.dayStart))
                                 .font(.caption.weight(.semibold))
-                            Text("Total \(DashboardChartsView.formatDurationFromMinutes(d.totalMinutes))")
+                            Text("Total: \(DashboardChartsView.formatDurationFromMinutes(d.totalMinutes))")
                                 .font(.caption.weight(.medium))
+                            Text("\(d.feedCount) feeding\(d.feedCount == 1 ? "" : "s")")
+                                .font(.caption.weight(.medium))
+                            if d.feedCount > 0 {
+                                Text("Avg: \(DashboardChartsView.formatDurationFromMinutes(d.avgMinutes))")
+                                    .font(.caption.weight(.medium))
+                            }
                         }
                         .padding(8)
                         .frame(maxWidth: ChartScrub.tooltipMaxWidth, alignment: .leading)
@@ -1086,7 +1243,7 @@ private struct SessionDiaperChart: View {
         .chartYScale(domain: 0...yAxisMax)
         .chartOverlay { proxy in
             GeometryReader { geo in
-                let plot = geo[proxy.plotAreaFrame]
+                let plot = proxy.plotFrame.map { geo[$0] } ?? .zero
                 ZStack(alignment: .topLeading) {
                     if let x = ruleXInGeometry {
                         Path { p in
@@ -1182,15 +1339,13 @@ private struct DailyDiaperCountChart: View {
 
     private var chartBody: some View {
         Chart(diaperStats.dailyDiaperCounts) { day in
+            let isSelected = highlightedDayStart.map { Calendar.current.isDate($0, inSameDayAs: day.dayStart) } ?? false
             BarMark(
                 x: .value("Day", day.dayStart, unit: .day),
                 y: .value("Diapers", day.diaperCount)
             )
-            .foregroundStyle(accentColor.opacity(0.88))
-            .opacity(
-                highlightedDayStart.map { Calendar.current.isDate($0, inSameDayAs: day.dayStart) ? 1 : ChartScrub.dimmedBarOpacity }
-                    ?? 1
-            )
+            .foregroundStyle(accentColor.opacity(isSelected ? 1.0 : 0.5).gradient)
+            .cornerRadius(4)
         }
         .chartYAxisLabel("Diapers")
         .chartXAxis {
@@ -1203,7 +1358,7 @@ private struct DailyDiaperCountChart: View {
         .chartYScale(domain: 0...yAxisMax)
         .chartOverlay { proxy in
             GeometryReader { geo in
-                let plot = geo[proxy.plotAreaFrame]
+                let plot = proxy.plotFrame.map { geo[$0] } ?? .zero
                 ZStack(alignment: .topLeading) {
                     if let x = ruleXInGeometry {
                         Path { p in

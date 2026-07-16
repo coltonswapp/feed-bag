@@ -60,6 +60,10 @@ enum DashboardDateRange: Int, CaseIterable, Sendable {
 struct FeedingStatistics: Equatable, Sendable {
     struct Summary: Equatable, Sendable {
         var sessionCount: Int
+        /// Breast timer sessions (excludes bottle-only logs).
+        var breastSessionCount: Int
+        var bottleFeedCount: Int
+        var totalBottleVolumeML: Double
         var totalDuration: TimeInterval
         var totalLeft: TimeInterval
         var totalRight: TimeInterval
@@ -92,6 +96,8 @@ struct FeedingStatistics: Equatable, Sendable {
         var id: Date { dayStart }
         let dayStart: Date
         let totalMinutes: Double
+        let feedCount: Int
+        let avgMinutes: Double
     }
 
     /// One calendar day’s feeding session count (each log is one feed).
@@ -101,11 +107,20 @@ struct FeedingStatistics: Equatable, Sendable {
         let feedCount: Int
     }
 
+    /// Bottle-only logs for the session timeline chart (short bars; breast rows stay separate).
+    struct BottleFeedBarRow: Identifiable, Equatable, Sendable {
+        var id: String { logId }
+        let logId: String
+        let startTime: Date
+        let volumeML: Double?
+    }
+
     let range: DashboardDateRange
     /// Resolved calendar range used for filtering and daily bucketing (especially `allTime`, which starts at the oldest log day).
     let interval: DateInterval
     let summary: Summary
     let sessionBars: [SessionBarRow]
+    let bottleFeedBars: [BottleFeedBarRow]
     let dailyTotals: [DailyPoint]
     let dailyFeedCounts: [DailyFeedCountPoint]
 
@@ -137,7 +152,10 @@ struct FeedingStatistics: Equatable, Sendable {
         }
         .sorted { $0.startDate < $1.startDate }
 
-        let durations = feedings.compactMap(\.totalFeedingDuration).filter { $0 > 0 }
+        let breastLogs = feedings.filter { $0.feedingDetail?.sessionKind != .bottle }
+        let bottleLogs = feedings.filter { $0.feedingDetail?.sessionKind == .bottle }
+
+        let durations = breastLogs.compactMap(\.totalFeedingDuration).filter { $0 > 0 }
 
         let totalDuration = durations.reduce(0, +)
         var totalLeft: TimeInterval = 0
@@ -145,7 +163,7 @@ struct FeedingStatistics: Equatable, Sendable {
         var startsLeft = 0
         var startsRight = 0
 
-        for log in feedings {
+        for log in breastLogs {
             guard let d = log.feedingDetail else { continue }
             totalLeft += d.leftBreastDuration
             totalRight += d.rightBreastDuration
@@ -160,13 +178,14 @@ struct FeedingStatistics: Equatable, Sendable {
 
         let longest = durations.max()
         let shortest = durations.min()
-        let average: TimeInterval? = durations.isEmpty ? nil : totalDuration / Double(durations.count)
+        let average: TimeInterval? =
+            durations.isEmpty ? nil : totalDuration / Double(durations.count)
 
-        let leftWhenUsed = feedings.compactMap { log -> TimeInterval? in
+        let leftWhenUsed = breastLogs.compactMap { log -> TimeInterval? in
             guard let d = log.feedingDetail, d.leftBreastDuration > 0 else { return nil }
             return d.leftBreastDuration
         }
-        let rightWhenUsed = feedings.compactMap { log -> TimeInterval? in
+        let rightWhenUsed = breastLogs.compactMap { log -> TimeInterval? in
             guard let d = log.feedingDetail, d.rightBreastDuration > 0 else { return nil }
             return d.rightBreastDuration
         }
@@ -177,8 +196,15 @@ struct FeedingStatistics: Equatable, Sendable {
             ? nil
             : rightWhenUsed.reduce(0, +) / Double(rightWhenUsed.count)
 
+        let bottleMlTotal = bottleLogs.reduce(0.0) { acc, log in
+            acc + (log.feedingDetail?.bottleVolumeML ?? 0)
+        }
+
         let summary = Summary(
             sessionCount: feedings.count,
+            breastSessionCount: breastLogs.count,
+            bottleFeedCount: bottleLogs.count,
+            totalBottleVolumeML: bottleMlTotal,
             totalDuration: totalDuration,
             totalLeft: totalLeft,
             totalRight: totalRight,
@@ -193,8 +219,8 @@ struct FeedingStatistics: Equatable, Sendable {
         )
 
         var sessionRows: [SessionBarRow] = []
-        sessionRows.reserveCapacity(feedings.count * 2)
-        for log in feedings {
+        sessionRows.reserveCapacity(breastLogs.count * 2)
+        for log in breastLogs {
             guard let d = log.feedingDetail else { continue }
             if d.leftBreastDuration > 0 {
                 sessionRows.append(
@@ -214,14 +240,23 @@ struct FeedingStatistics: Equatable, Sendable {
             }
         }
 
-        let dailyTotals = Self.dailyTotals(feedings: feedings, calendar: calendar, interval: interval)
+        let dailyTotals = Self.dailyTotals(feedings: breastLogs, calendar: calendar, interval: interval)
         let dailyFeedCounts = Self.dailyFeedCounts(feedings: feedings, calendar: calendar, interval: interval)
+
+        let bottleFeedBars = bottleLogs.map { log in
+            BottleFeedBarRow(
+                logId: log.id,
+                startTime: log.startDate,
+                volumeML: log.feedingDetail?.bottleVolumeML)
+        }
+        .sorted { $0.startTime < $1.startTime }
 
         return FeedingStatistics(
             range: range,
             interval: interval,
             summary: summary,
             sessionBars: sessionRows,
+            bottleFeedBars: bottleFeedBars,
             dailyTotals: dailyTotals,
             dailyFeedCounts: dailyFeedCounts
         )
@@ -256,10 +291,12 @@ struct FeedingStatistics: Equatable, Sendable {
         interval: DateInterval
     ) -> [DailyPoint] {
         var byDay: [Date: TimeInterval] = [:]
+        var countByDay: [Date: Int] = [:]
         for log in feedings {
             let day = calendar.startOfDay(for: log.startDate)
             guard let total = log.totalFeedingDuration, total > 0 else { continue }
             byDay[day, default: 0] += total
+            countByDay[day, default: 0] += 1
         }
         var days: [Date] = []
         var d = calendar.startOfDay(for: interval.start)
@@ -271,7 +308,9 @@ struct FeedingStatistics: Equatable, Sendable {
         }
         return days.map { day in
             let total = byDay[day] ?? 0
-            return DailyPoint(dayStart: day, totalMinutes: total / 60.0)
+            let count = countByDay[day] ?? 0
+            let avg = count > 0 ? (total / Double(count)) / 60.0 : 0
+            return DailyPoint(dayStart: day, totalMinutes: total / 60.0, feedCount: count, avgMinutes: avg)
         }
     }
 }

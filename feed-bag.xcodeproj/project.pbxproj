@@ -35,6 +35,10 @@
 		F6FEED6B2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */; };
 		F6FEED6D2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */; };
 		F6FEED6E2F830026008D1F4C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6FEED0B2F830002008D1F4C /* WidgetKit.framework */; };
+		F6FEED742F830028008D1F4C /* FeedBagWidgetDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED732F830028008D1F4C /* FeedBagWidgetDiagnostics.swift */; };
+		F6FEED752F830028008D1F4C /* FeedBagWidgetDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED732F830028008D1F4C /* FeedBagWidgetDiagnostics.swift */; };
+		F6FEED762F830029008D1F4C /* FeedBagWidgetTodayDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED772F830029008D1F4C /* FeedBagWidgetTodayDigest.swift */; };
+		F6FEED782F830029008D1F4C /* FeedBagWidgetTodayDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6FEED772F830029008D1F4C /* FeedBagWidgetTodayDigest.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -78,6 +82,8 @@
 		F6FEED562F83001C008D1F4C /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
 		F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetData.swift; sourceTree = "<group>"; };
 		F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetReload.swift; sourceTree = "<group>"; };
+		F6FEED732F830028008D1F4C /* FeedBagWidgetDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetDiagnostics.swift; sourceTree = "<group>"; };
+		F6FEED772F830029008D1F4C /* FeedBagWidgetTodayDigest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedBagWidgetTodayDigest.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -173,6 +179,8 @@
 				F6FEED212F830010008D1F4C /* FeedBagGroup.swift */,
 				F6FEED022F830001008D1F4C /* FeedBagShared.swift */,
 				F6FEED692F830024008D1F4C /* FeedBagWidgetData.swift */,
+				F6FEED772F830029008D1F4C /* FeedBagWidgetTodayDigest.swift */,
+				F6FEED732F830028008D1F4C /* FeedBagWidgetDiagnostics.swift */,
 				F6FEED6C2F830025008D1F4C /* FeedBagWidgetReload.swift */,
 				F6FEED402F830016008D1F4C /* FeedingIntents.swift */,
 			);
@@ -307,6 +315,8 @@
 				F6FEED252F830011008D1F4C /* FeedBagGroup.swift in Sources */,
 				F6FEED032F830001008D1F4C /* FeedBagShared.swift in Sources */,
 				F6FEED682F830024008D1F4C /* FeedBagWidgetData.swift in Sources */,
+				F6FEED762F830029008D1F4C /* FeedBagWidgetTodayDigest.swift in Sources */,
+				F6FEED742F830028008D1F4C /* FeedBagWidgetDiagnostics.swift in Sources */,
 				F6FEED6B2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */,
 				F6FEED422F830016008D1F4C /* FeedingIntents.swift in Sources */,
 			);
@@ -323,6 +333,8 @@
 				F6FEED262F830011008D1F4C /* FeedBagGroup.swift in Sources */,
 				F6FEED042F830001008D1F4C /* FeedBagShared.swift in Sources */,
 				F6FEED6A2F830024008D1F4C /* FeedBagWidgetData.swift in Sources */,
+				F6FEED782F830029008D1F4C /* FeedBagWidgetTodayDigest.swift in Sources */,
+				F6FEED752F830028008D1F4C /* FeedBagWidgetDiagnostics.swift in Sources */,
 				F6FEED6D2F830025008D1F4C /* FeedBagWidgetReload.swift in Sources */,
 				F6FEED432F830016008D1F4C /* FeedingIntents.swift in Sources */,
 			);

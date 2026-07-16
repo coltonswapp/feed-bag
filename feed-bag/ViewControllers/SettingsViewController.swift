@@ -7,14 +7,16 @@ import UIKit
 
 private enum SettingsSection: Int, CaseIterable {
     case statistics
-    case liveActivity
+    case feeding
     case appearance
+    case liveActivity
     case developer
 
     var title: String {
         switch self {
         case .appearance: return "Appearance"
         case .statistics: return "Statistics"
+        case .feeding: return "Feeding"
         case .liveActivity: return "Lock Screen"
         case .developer: return "Developer"
         }
@@ -23,7 +25,7 @@ private enum SettingsSection: Int, CaseIterable {
     var showsFooter: Bool {
         switch self {
         case .appearance, .statistics: return false
-        case .liveActivity, .developer: return true
+        case .feeding, .liveActivity, .developer: return true
         }
     }
 
@@ -31,6 +33,8 @@ private enum SettingsSection: Int, CaseIterable {
         switch self {
         case .appearance, .statistics:
             return nil
+        case .feeding:
+            return "Feeding setup controls the default timer vs bottle screen, widget shortcuts, and how fluid measurements appear in the log and dashboards."
         case .liveActivity:
             return "Add the Feed Bag widget on your Lock Screen for time since last feed. While feeding, a Live Activity shows the timer. Refresh updates the widget if it looks stale."
         case .developer:
@@ -43,6 +47,7 @@ private enum SettingsSection: Int, CaseIterable {
         switch self {
         case .appearance: return "paintpalette.fill"
         case .statistics: return "chart.bar.fill"
+        case .feeding: return "bottle.fill"
         case .liveActivity: return "dot.radiowaves.left.and.right"
         case .developer: return "ladybug.fill"
         }
@@ -57,8 +62,8 @@ final class SettingsViewController: UIViewController, UICollectionViewDataSource
     /// Must be created before any cell dequeue — not `lazy` (first access would be inside `cellForItemAt`).
     private var headerRegistration: UICollectionView.SupplementaryRegistration<UICollectionViewListCell>!
     private var footerRegistration: UICollectionView.SupplementaryRegistration<UICollectionViewListCell>!
-    /// `item` is the section index (one row per section).
-    private var rowCellRegistration: UICollectionView.CellRegistration<SettingsRowCell, Int>!
+    /// Rows that use `SettingsRowCell` are addressed by section + item (`feeding` uses two items).
+    private var rowCellRegistration: UICollectionView.CellRegistration<SettingsRowCell, IndexPath>!
     private var accentPickerRegistration: UICollectionView.CellRegistration<SettingsAccentPickerCell, Void>!
 
     override func viewDidLoad() {
@@ -94,39 +99,77 @@ final class SettingsViewController: UIViewController, UICollectionViewDataSource
             supplementaryView.contentConfiguration = configuration
         }
 
-        rowCellRegistration = UICollectionView.CellRegistration<SettingsRowCell, Int> {
-            [weak self] cell, _, section in
+        rowCellRegistration = UICollectionView.CellRegistration<SettingsRowCell, IndexPath> {
+            [weak self] cell, _, indexPath in
             guard let self else { return }
-            switch section {
-            case SettingsSection.liveActivity.rawValue:
+            let tint = UserSettings.accentColor.uiColor
+            switch SettingsSection(rawValue: indexPath.section) {
+            case .liveActivity:
                 let s = SettingsSection.liveActivity
                 cell.configureRestore(
                     title: "Widget & Live Activity",
                     buttonTitle: "Refresh",
                     symbolName: s.rowLeadingSymbolName,
-                    symbolTint: UserSettings.accentColor.uiColor,
+                    symbolTint: tint,
                     action: UIAction { [weak self] _ in
                         self?.restoreIdleTapped()
                     })
-            case SettingsSection.developer.rawValue:
+            case .developer:
                 let s = SettingsSection.developer
                 cell.configureDebug(
                     title: "Sample data",
                     isOn: UserSettings.debugDataEnabled,
                     symbolName: s.rowLeadingSymbolName,
-                    symbolTint: UserSettings.accentColor.uiColor,
+                    symbolTint: tint,
                     action: UIAction { action in
                         guard let sw = action.sender as? UISwitch else { return }
                         UserSettings.debugDataEnabled = sw.isOn
                         LogStore.shared.applyDebugSampleData(enabled: sw.isOn)
                     })
-            case SettingsSection.statistics.rawValue:
+            case .appearance:
+                cell.configureChoiceMenu(
+                    title: "List Style",
+                    symbolName: "list.bullet.rectangle",
+                    symbolTint: tint,
+                    choiceSummary: Self.logListStyleSummary(UserSettings.logListStyle),
+                    menu: Self.makeLogListStyleMenu { [weak self] style in
+                        UserSettings.logListStyle = style
+                        self?.collectionView.reloadSections(
+                            IndexSet(integer: SettingsSection.appearance.rawValue))
+                    })
+            case .statistics:
                 let s = SettingsSection.statistics
                 cell.configureDisclosure(
                     title: "Statistics",
                     symbolName: s.rowLeadingSymbolName,
-                    symbolTint: UserSettings.accentColor.uiColor)
-            default:
+                    symbolTint: tint)
+            case .feeding:
+                if indexPath.item == 0 {
+                    cell.configureChoiceMenu(
+                        title: "Feeding Method",
+                        symbolName: "drop.fill",
+                        symbolTint: tint,
+                        choiceSummary: Self.feedingMixModeSummary(
+                            UserSettings.feedingMixMode),
+                        menu: Self.makeFeedingMixModeMenu { [weak self] mode in
+                            UserSettings.feedingMixMode = mode
+                            self?.collectionView.reloadSections(
+                                IndexSet(integer: SettingsSection.feeding.rawValue))
+                        })
+                } else {
+                    cell.configureChoiceMenu(
+                        title: "Fluid Measurements",
+                        symbolName: "lines.measurement.horizontal",
+                        symbolTint: tint,
+                        choiceSummary: Self.bottleVolumeUnitSummary(
+                            UserSettings.bottleVolumeDisplayUnit),
+                        menu: Self.makeBottleVolumeUnitMenu { [weak self] unit in
+                            UserSettings.bottleVolumeDisplayUnit = unit
+                            self?.collectionView.reloadSections(
+                                IndexSet(integer: SettingsSection.feeding.rawValue))
+                        })
+                }
+            case nil:
                 break
             }
         }
@@ -177,18 +220,20 @@ final class SettingsViewController: UIViewController, UICollectionViewDataSource
     }
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        1
+        if section == SettingsSection.feeding.rawValue { return 2 }
+        if section == SettingsSection.appearance.rawValue { return 2 }
+        return 1
     }
 
     func collectionView(
         _ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath
     ) -> UICollectionViewCell {
-        if indexPath.section == SettingsSection.appearance.rawValue {
+        if indexPath.section == SettingsSection.appearance.rawValue, indexPath.item == 0 {
             return collectionView.dequeueConfiguredReusableCell(
                 using: accentPickerRegistration, for: indexPath, item: ())
         }
         return collectionView.dequeueConfiguredReusableCell(
-            using: rowCellRegistration, for: indexPath, item: indexPath.section)
+            using: rowCellRegistration, for: indexPath, item: indexPath)
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -216,6 +261,68 @@ final class SettingsViewController: UIViewController, UICollectionViewDataSource
 
     @objc private func close() {
         dismiss(animated: true)
+    }
+
+    private static func feedingMixModeSummary(_ mode: FeedingMixMode) -> String {
+        switch mode {
+        case .exclusiveBreast: return "Breast only"
+        case .exclusiveBottle: return "Bottle only"
+        case .mixed: return "Breast & bottle"
+        }
+    }
+
+    private static func bottleVolumeUnitSummary(_ unit: BottleVolumeDisplayUnit) -> String {
+        switch unit {
+        case .milliliters: return "Milliliters"
+        case .fluidOuncesUS: return "US fluid oz"
+        }
+    }
+
+    private static func makeFeedingMixModeMenu(didPick: @escaping (FeedingMixMode) -> Void) -> UIMenu {
+        let current = UserSettings.feedingMixMode
+        let actions = FeedingMixMode.allCases.map { mode -> UIAction in
+            UIAction(
+                title: feedingMixModeSummary(mode),
+                state: mode == current ? .on : .off
+            ) { _ in
+                didPick(mode)
+            }
+        }
+        return UIMenu(children: actions)
+    }
+
+    private static func logListStyleSummary(_ style: LogListStyle) -> String {
+        style.displayName
+    }
+
+    private static func makeLogListStyleMenu(
+        didPick: @escaping (LogListStyle) -> Void
+    ) -> UIMenu {
+        let current = UserSettings.logListStyle
+        let actions = LogListStyle.allCases.map { style -> UIAction in
+            UIAction(
+                title: style.displayName,
+                state: style == current ? .on : .off
+            ) { _ in
+                didPick(style)
+            }
+        }
+        return UIMenu(children: actions)
+    }
+
+    private static func makeBottleVolumeUnitMenu(
+        didPick: @escaping (BottleVolumeDisplayUnit) -> Void
+    ) -> UIMenu {
+        let current = UserSettings.bottleVolumeDisplayUnit
+        let actions = BottleVolumeDisplayUnit.allCases.map { unit -> UIAction in
+            UIAction(
+                title: bottleVolumeUnitSummary(unit),
+                state: unit == current ? .on : .off
+            ) { _ in
+                didPick(unit)
+            }
+        }
+        return UIMenu(children: actions)
     }
 
     private func restoreIdleTapped() {
@@ -314,11 +421,23 @@ private final class SettingsRowCell: UICollectionViewListCell {
         return s
     }()
 
+    private let choiceMenuButton: UIButton = {
+        let b = UIButton(type: .system)
+        b.titleLabel?.font = .preferredFont(forTextStyle: .body)
+        b.titleLabel?.textAlignment = .right
+        b.titleLabel?.lineBreakMode = .byTruncatingTail
+        b.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+        b.setContentCompressionResistancePriority(.required, for: .horizontal)
+        b.showsMenuAsPrimaryAction = true
+        return b
+    }()
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         contentConfiguration = nil
-        let trailing = UIStackView(arrangedSubviews: [restoreButton, debugSwitch])
-        trailing.spacing = 0
+        let trailing = UIStackView(arrangedSubviews: [restoreButton, debugSwitch, choiceMenuButton])
+        trailing.spacing = 8
+        trailing.alignment = .center
         let row = UIStackView(arrangedSubviews: [iconImageView, titleLabel, trailing])
         row.axis = .horizontal
         row.alignment = .center
@@ -360,6 +479,7 @@ private final class SettingsRowCell: UICollectionViewListCell {
         titleLabel.text = title
         restoreButton.isHidden = false
         debugSwitch.isHidden = true
+        choiceMenuButton.isHidden = true
         restoreButton.removeTarget(nil, action: nil, for: .allEvents)
         restoreButton.addAction(action, for: .touchUpInside)
         restoreButton.setTitle(buttonTitle, for: .normal)
@@ -377,6 +497,7 @@ private final class SettingsRowCell: UICollectionViewListCell {
         titleLabel.text = title
         restoreButton.isHidden = true
         debugSwitch.isHidden = false
+        choiceMenuButton.isHidden = true
         restoreButton.removeTarget(nil, action: nil, for: .allEvents)
         debugSwitch.removeTarget(nil, action: nil, for: .valueChanged)
         debugSwitch.isOn = isOn
@@ -389,8 +510,28 @@ private final class SettingsRowCell: UICollectionViewListCell {
         titleLabel.text = title
         restoreButton.isHidden = true
         debugSwitch.isHidden = true
+        choiceMenuButton.isHidden = true
         restoreButton.removeTarget(nil, action: nil, for: .allEvents)
         accessories = [.disclosureIndicator()]
+    }
+
+    func configureChoiceMenu(
+        title: String,
+        symbolName: String,
+        symbolTint: UIColor,
+        choiceSummary: String,
+        menu: UIMenu
+    ) {
+        applyRowIcon(symbolName: symbolName, tint: symbolTint)
+        titleLabel.text = title
+        restoreButton.isHidden = true
+        debugSwitch.isHidden = true
+        restoreButton.removeTarget(nil, action: nil, for: .allEvents)
+        choiceMenuButton.isHidden = false
+        choiceMenuButton.menu = menu
+        choiceMenuButton.setTitle(choiceSummary, for: .normal)
+        choiceMenuButton.accessibilityLabel = "\(title), \(choiceSummary)"
+        accessories = []
     }
 
     private func applyRowIcon(symbolName: String, tint: UIColor) {
@@ -405,6 +546,7 @@ private final class SettingsRowCell: UICollectionViewListCell {
         super.prepareForReuse()
         restoreButton.removeTarget(nil, action: nil, for: .allEvents)
         debugSwitch.removeTarget(nil, action: nil, for: .valueChanged)
+        choiceMenuButton.menu = nil
         accessories = []
     }
 }
